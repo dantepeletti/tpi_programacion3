@@ -190,8 +190,16 @@ aside h2{
     object-fit:cover;
 }
 
-.producto .contenido{
-    padding:18px;
+.producto h3,
+.producto .descripcion,
+.producto .precio{
+    padding-left:18px;
+    padding-right:18px;
+}
+
+.producto button{
+    margin:0 18px 18px;
+    width:calc(100% - 36px);
 }
 
 .producto h3{
@@ -829,7 +837,7 @@ aside h2{
 
 /* ADMIN PRODUCTOS */
 
-#listaProductos{
+.admin-productos-main #listaProductos{
     display:flex;
     flex-direction:column;
     gap:25px;
@@ -837,7 +845,7 @@ aside h2{
     margin:30px auto;
 }
 
-#listaProductos hr{
+.admin-productos-main #listaProductos hr{
     display:none;
 }
 
@@ -942,7 +950,7 @@ main>a:hover{
 
 /* ADMIN CATEGORÍAS */
 
-#listaCategorias{
+.admin-categorias-main #listaCategorias{
     display:flex;
     flex-direction:column;
     gap:25px;
@@ -950,7 +958,7 @@ main>a:hover{
     margin:30px auto;
 }
 
-#listaCategorias hr{
+.admin-categorias-main #listaCategorias hr{
     display:none;
 }
 
