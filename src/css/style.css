@@ -373,3 +373,81 @@ aside h2{
 
 /* CHECKOUT */
 
+/* CHECKOUT */
+
+.checkout-main{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+    align-items:start;
+}
+
+.checkout-card{
+    background:white;
+    padding:25px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.checkout-card h2{
+    margin-bottom:20px;
+    color:var(--color-text);
+}
+
+#formaPago{
+    font-size:16px;
+}
+
+.checkout-acciones{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+#btnConfirmar{
+    background:var(--color-success);
+    color:white;
+    padding:15px;
+    font-size:17px;
+}
+
+#btnConfirmar:hover{
+    background:var(--color-success-hover);
+}
+
+.btn-volver{
+    display:block;
+    text-align:center;
+    background:var(--color-primary);
+    color:white;
+    padding:15px;
+    border-radius:var(--radius);
+}
+
+.btn-volver:hover{
+    background:var(--color-primary-hover);
+}
+
+#detallePedido{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.detalle-item{
+    padding:15px;
+    background:var(--color-background);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.detalle-item h3{
+    margin-bottom:12px;
+    color:var(--color-text);
+}
+
+.detalle-item p{
+    margin-bottom:8px;
+    color:var(--color-text);
+}
+
