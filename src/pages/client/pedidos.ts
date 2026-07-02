@@ -77,7 +77,6 @@ if (pedidosUsuario.length === 0) {
 
             </article>
 
-            <hr>
 
         `;
 
