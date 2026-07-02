@@ -3,49 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Administrador</title>
+    <title>Panel Admin</title>
 
     <link rel="stylesheet" href="/src/css/styles.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>Panel de Administración</h1>
-    </header>
-        <section>
+<header class="admin-header">
+    <h1>Panel de Administración</h1>
+    <div class="admin-user">
+        Admin activo
+    </div>
+</header>
 
-            <h2>Administración</h2>
+<main class="admin-main">
 
-            <ul>
+    <h2>Gestión del sistema</h2>
 
-                <li>
-                    <a href="./pedidos.html">
-                        Gestionar pedidos
-                    </a>
-                </li>
+    <section class="admin-grid">
 
-                <li>
-                    <a href="./productos.html">
-                        Gestionar productos
-                    </a>
-                </li>
-
-                <li>
-                    <a href="./categorias.html">
-                        Gestionar categorías
-                    </a>
-                </li>
-
-            </ul>
-
-        </section>
-
-        <br>
-
-        <a href="/index.html">
-            Volver al inicio
+        <a class="admin-card" href="./pedidos.html">
+            <h3>Pedidos</h3>
+            <p>Gestionar órdenes de clientes</p>
         </a>
 
-    <script type="module"src="./admin.ts"></script>
+        <a class="admin-card" href="./productos.html">
+            <h3>Productos</h3>
+            <p>Alta, baja y modificación</p>
+        </a>
+        <a class="admin-card" href="./categorias.html">
+            <h3>Categorías</h3>
+            <p>Organización del catálogo</p>
+        </a>
+
+    </section>
+
+    <a class="admin-back" href="/index.html">
+        Volver al inicio
+    </a>
+
+</main>
+<script type="module" src="./admin.ts"></script>
 </body>
 </html>

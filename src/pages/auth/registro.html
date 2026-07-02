@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/css/style.css">
     <title>Registro</title>
 </head>
-<body>
+<body class="registro-body">
     <header>
         <h1>Registro</h1>
         <nav>
@@ -14,9 +15,10 @@
         </nav>
     </header>
 
-    <main>
-        <h1>Crear cuenta</h1>
+    <main class="registro-main">
         <form id="form-registro">
+            <h1>Food Store</h1>
+            <h2>Crea tu cuenta</h2>
             <div>
                 <label for="nombre">Nombre</label>
                 <input
@@ -24,6 +26,7 @@
                     id="nombre"
                     name="nombre"
                     required
+                    placeholder="Nombre"
                 >
             </div>
             <div>
@@ -33,6 +36,7 @@
                     id="apellido"
                     name="apellido"
                     required
+                    placeholder="Apellido"
                 >
             </div>
             <div>
@@ -42,6 +46,7 @@
                     id="celular"
                     name="celular"
                     required
+                    placeholder="3636655656"
                 >
             </div>
             <div>
@@ -51,6 +56,7 @@
                     id="email"
                     name="email"
                     required
+                    placeholder="Email@dominio.com"
                 >
             </div>
             <div>
@@ -60,18 +66,19 @@
                     id="password"
                     name="password"
                     required
+                    placeholder="*************"
                 >
             </div>
             <button type="submit">
                 Registrarse
             </button>
+            <p>
+                ¿Ya tienes cuenta?
+                <a href="./login.html">
+                    Iniciar sesión
+                </a>
+            </p>
         </form>
-        <p>
-            ¿Ya tienes cuenta?
-            <a href="./login.html">
-                Iniciar sesión
-            </a>
-        </p>
     </main>
     
     <script type="module" src="./registro.ts"></script>

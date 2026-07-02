@@ -602,3 +602,85 @@ aside h2{
 #form-login a:hover{
     text-decoration:underline;
 }
+
+/* REGISTRO */
+
+.registro-body{
+    min-height:100vh;
+    background:linear-gradient(
+        135deg,
+        #d84315 0%,
+        var(--color-primary) 45%,
+        #ff8a3d 100%
+    );
+}
+
+.registro-body header{
+    display:none;
+}
+
+.registro-main{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+#form-registro{
+    width:100%;
+    max-width:500px;
+    background:white;
+    padding:40px;
+    border-radius:var(--radius);
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+#form-registro h1{
+    text-align:center;
+    color:var(--color-primary);
+    font-size:36px;
+    margin-bottom:5px;
+}
+
+#form-registro h2{
+    text-align:center;
+    color:#666;
+    font-size:20px;
+    font-weight:normal;
+    margin-bottom:20px;
+}
+
+#form-registro label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+#form-registro button{
+    padding:15px;
+    background:var(--color-primary);
+    color:white;
+    font-size:16px;
+}
+
+#form-registro button:hover{
+    background:var(--color-primary-hover);
+}
+
+#form-registro p{
+    text-align:center;
+    color:#555;
+}
+
+#form-registro a{
+    color:var(--color-primary);
+
+    font-weight:bold;
+}
+
+#form-registro a:hover{
+    text-decoration:underline;
+}
