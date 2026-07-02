@@ -706,20 +706,17 @@ aside h2{
     opacity: 0.9;
 }
 
-
 .admin-main {
     width: 90%;
     max-width: 1200px;
     margin: 40px auto;
 }
 
-
 .admin-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 25px;
 }
-
 
 .admin-card {
     background: var(--color-card);
@@ -763,4 +760,182 @@ aside h2{
 
 .button-back:hover {
     background: var(--color-primary);
+}
+
+/* ADMIN PEDIDOS */
+
+.admin-toolbar{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.admin-toolbar a{
+    color:white;
+    font-weight:bold;
+    transition:var(--transition);
+}
+
+.admin-toolbar a:hover{
+    color:#ffe0b2;
+}
+
+.pedido-admin{
+    width:100%;
+    background:white;
+    padding:25px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.pedido-admin h3{
+    color:var(--color-primary);
+    font-size:24px;
+}
+
+.pedido-admin p{
+    color:#555;
+    font-size:16px;
+    line-height:1.5;
+}
+
+.pedido-admin label{
+    margin-top:10px;
+    font-weight:bold;
+    color:var(--color-text);
+}
+
+.estado-pedido{
+    max-width:250px;
+}
+
+.btn-guardar-estado{
+    width:fit-content;
+    padding:12px 24px;
+
+    background:var(--color-success);
+    color:white;
+
+    font-size:16px;
+}
+
+.btn-guardar-estado:hover{
+    background:var(--color-success-hover);
+}
+
+/* ADMIN PRODUCTOS */
+
+#listaProductos{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+    max-width:900px;
+    margin:30px auto;
+}
+
+#listaProductos hr{
+    display:none;
+}
+
+.producto-admin{
+    background:white;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:25px;
+
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.producto-admin h3{
+    flex:1;
+    color:var(--color-primary);
+    font-size:24px;
+}
+
+.producto-admin p{
+    color:#555;
+    font-size:16px;
+    min-width:140px;
+}
+
+.btn-editar{
+    padding:12px 22px;
+    background:var(--color-primary);
+    color:white;
+}
+
+.btn-editar:hover{
+    background:var(--color-primary-hover);
+}
+
+#listaProductos .btn-eliminar{
+    padding:12px 22px;
+}
+
+#btnNuevo{
+    display:block;
+    margin:30px auto;
+    padding:15px 30px;
+    background:var(--color-success);
+    color:white;
+    font-size:16px;
+}
+
+#btnNuevo:hover{
+    background:var(--color-success-hover);
+}
+
+#formProducto{
+    max-width:700px;
+    margin:35px auto;
+    background:white;
+    padding:30px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+#formProducto textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+#formProducto label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+#formProducto button[type="submit"]{
+    padding:15px;
+    background:var(--color-success);
+    color:white;
+    font-size:16px;
+}
+
+#formProducto button[type="submit"]:hover{
+    background:var(--color-success-hover);
+}
+
+main>a{
+    display:block;
+    width:fit-content;
+    margin:30px auto;
+    padding:14px 28px;
+    background:var(--color-primary);
+    color:white;
+    border-radius:var(--radius);
+    transition:var(--transition);
+}
+
+main>a:hover{
+    background:var(--color-primary-hover);
 }
