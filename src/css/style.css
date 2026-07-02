@@ -684,3 +684,83 @@ aside h2{
 #form-registro a:hover{
     text-decoration:underline;
 }
+
+/* ADMIN PANEL */
+
+.admin-header {
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.admin-header h1 {
+    font-size: 22px;
+}
+
+.admin-user {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+
+.admin-main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+
+.admin-card {
+    background: var(--color-card);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    text-align: center;
+}
+
+.admin-card:hover {
+    transform: translateY(-6px);
+    background: var(--color-primary);
+    color: white;
+}
+
+.admin-card h3 {
+    margin-bottom: 10px;
+}
+
+.admin-title {
+    margin-bottom: 30px;
+}
+
+.admin-card p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.button-back {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 20px;
+    background: var(--color-background);
+    color:black;
+    border: 1px solid gray;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.button-back:hover {
+    background: var(--color-primary);
+}
