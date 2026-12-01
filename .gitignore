@@ -1,0 +1,18 @@
+# Node.js
+node_modules/
+dist/
+.env
+.env.*
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Java / Gradle
+.gradle/
+build/
+out/
+*.class
+
+# Base de datos local H2
+backend/data/
