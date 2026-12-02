@@ -95,19 +95,26 @@ public abstract class BaseRepository<T extends Base> {
      * sincroniza con merge() (la entidad ya tiene id). Retorna true si la
      * encontró y la dio de baja; false si no existe.
      */
+
     public boolean eliminarLogico(Long id) {
         EntityManager em = emf.createEntityManager();
         EntityTransaction tx = em.getTransaction();
+
         try {
+            tx.begin();
+
             T entity = em.find(entityClass, id);
+
             if (entity == null) {
+                tx.rollback();
                 return false;
             }
-            tx.begin();
+
             entity.setEliminado(true);
-            em.merge(entity);
+
             tx.commit();
             return true;
+
         } catch (RuntimeException e) {
             if (tx.isActive()) {
                 tx.rollback();
@@ -117,4 +124,5 @@ public abstract class BaseRepository<T extends Base> {
             em.close();
         }
     }
+
 }

@@ -24,7 +24,19 @@ public class CategoriaRepository extends BaseRepository<Categoria> {
      * Retorna los productos activos que pertenecen a la categoría indicada.
      */
     public List<Producto> buscarProductosPorCategoria(Long categoriaId) {
-        // TODO: implementar
-        throw new UnsupportedOperationException("Método no implementado aún");
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            // JPQL: obtiene los productos activos asociados a una categoría.
+            String jpql = "SELECT p FROM Categoria c JOIN c.productos p "
+                    + "WHERE c.id = :categoriaId AND p.eliminado = false";
+
+            return em.createQuery(jpql, Producto.class)
+                    .setParameter("categoriaId", categoriaId)
+                    .getResultList();
+
+        } finally {
+            em.close();
+        }
     }
 }
