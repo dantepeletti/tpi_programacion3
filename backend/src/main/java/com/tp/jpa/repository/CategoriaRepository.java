@@ -5,6 +5,7 @@ import com.tp.jpa.model.Producto;
 import jakarta.persistence.EntityManager;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Repositorio de Categoria. Además del CRUD heredado implementa la consulta
@@ -34,6 +35,23 @@ public class CategoriaRepository extends BaseRepository<Categoria> {
             return em.createQuery(jpql, Producto.class)
                     .setParameter("categoriaId", categoriaId)
                     .getResultList();
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public Optional<Categoria> buscarPorNombre(String nombre) {
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            String jpql = "SELECT c FROM Categoria c "
+                    + "WHERE LOWER(c.nombre) = LOWER(:nombre)";
+
+            return em.createQuery(jpql, Categoria.class)
+                    .setParameter("nombre", nombre)
+                    .getResultStream()
+                    .findFirst();
 
         } finally {
             em.close();
