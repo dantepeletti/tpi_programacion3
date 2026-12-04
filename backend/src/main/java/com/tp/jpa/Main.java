@@ -33,6 +33,7 @@ public class Main {
     private static final PedidoRepository pedidoRepo = new PedidoRepository();
 
     public static void main(String[] args) {
+
         boolean salir = false;
         while (!salir) {
             System.out.println();
@@ -55,6 +56,7 @@ public class Main {
                 default: System.out.println("Opción inválida.");
             }
         }
+
         JPAUtil.close();
         System.out.println("Aplicación finalizada.");
     }
