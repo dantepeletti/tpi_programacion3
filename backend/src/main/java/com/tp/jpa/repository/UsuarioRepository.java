@@ -38,6 +38,24 @@ public class UsuarioRepository extends BaseRepository<Usuario> {
             em.close();
         }
     }
+
+    public boolean existeMail(String mail) {
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            String jpql = "SELECT COUNT(u) FROM Usuario u "
+                    + "WHERE LOWER(u.mail) = LOWER(:mail)";
+
+            Long cantidad = em.createQuery(jpql, Long.class)
+                    .setParameter("mail", mail)
+                    .getSingleResult();
+
+            return cantidad > 0;
+        } finally {
+            em.close();
+        }
+    }
+
     /**
      * Retorna los pedidos activos del usuario indicado.
      */
