@@ -4,6 +4,7 @@ import com.tp.jpa.model.Pedido;
 import com.tp.jpa.model.Producto;
 import com.tp.jpa.model.Usuario;
 import com.tp.jpa.model.enums.FormaPago;
+import com.tp.jpa.model.enums.EstadoPedido;
 import com.tp.jpa.util.JPAUtil;
 import com.tp.jpa.repository.*;
 
@@ -11,6 +12,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
 import java.util.Map;
+import java.util.List;
 
 public class PedidoService {
 
@@ -103,5 +105,48 @@ public class PedidoService {
         } finally {
             em.close();
         }
+    }
+
+    public Pedido cambiarEstado(Long idPedido, EstadoPedido nuevoEstado) {
+
+        if (idPedido == null)
+            throw new IllegalArgumentException("El ID del pedido es obligatorio");
+
+        if (nuevoEstado == null)
+            throw new IllegalArgumentException("El nuevo estado es obligatorio");
+
+        Pedido pedido = pedidoRepo.buscarPorId(idPedido)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Pedido no encontrado"));
+
+        if (pedido.isEliminado())
+            throw new IllegalArgumentException("No se puede modificar un pedido eliminado");
+
+        pedido.setEstado(nuevoEstado);
+
+        return pedidoRepo.guardar(pedido);
+    }
+
+    public void eliminar(Long idPedido) {
+
+        if (idPedido == null)
+            throw new IllegalArgumentException("El ID del pedido es obligatorio");
+
+        Pedido pedido = pedidoRepo.buscarPorId(idPedido)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Pedido no encontrado"));
+
+        if (pedido.isEliminado())
+            throw new IllegalArgumentException("El pedido ya está eliminado");
+
+        pedidoRepo.eliminarLogico(idPedido);
+    }
+
+    public List<Pedido> listarPorEstado(EstadoPedido estado) {
+
+        if (estado == null)
+            throw new IllegalArgumentException("El estado es obligatorio");
+
+        return pedidoRepo.buscarPorEstado(estado);
     }
 }
