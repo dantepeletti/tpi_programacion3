@@ -1,0 +1,64 @@
+
+package com.tp.jpa.service;
+
+import com.tp.jpa.model.Pedido;
+import com.tp.jpa.model.Usuario;
+import com.tp.jpa.model.enums.EstadoPedido;
+import com.tp.jpa.repository.PedidoRepository;
+import com.tp.jpa.repository.UsuarioRepository;
+
+import java.util.List;
+
+public class ReporteService {
+
+    private final PedidoRepository pedidoRepo;
+    private final UsuarioRepository usuarioRepo;
+
+    public ReporteService() {
+        this.pedidoRepo = new PedidoRepository();
+        this.usuarioRepo = new UsuarioRepository();
+    }
+
+    // 1. BUSCAR PEDIDOS POR ESTADO
+    public List<Pedido> buscarPedidosPorEstado(EstadoPedido estado) {
+
+        if (estado == null)
+            throw new IllegalArgumentException("El estado es obligatorio");
+
+        return pedidoRepo.buscarPorEstado(estado);
+    }
+
+    // 2. BUSCAR PEDIDOS POR USUARIO
+    public List<Pedido> buscarPedidosPorUsuario(Long idUsuario) {
+
+        if (idUsuario == null)
+            throw new IllegalArgumentException("El ID del usuario es obligatorio");
+
+        Usuario usuario = usuarioRepo.buscarPorId(idUsuario)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Usuario no encontrado"));
+
+        if (usuario.isEliminado())
+            throw new IllegalArgumentException("El usuario está eliminado");
+
+        return usuarioRepo.buscarPedidosPorUsuario(idUsuario);
+    }
+
+    // 3. CALCULAR TOTAL FACTURADO
+    public double calcularTotalFacturado() {
+
+        List<Pedido> pedidosTerminados =
+                pedidoRepo.buscarPorEstado(EstadoPedido.TERMINADO);
+
+        double totalFacturado = 0.0;
+
+        for (Pedido pedido : pedidosTerminados) {
+            if (pedido.getTotal() != null) {
+                totalFacturado += pedido.getTotal();
+            }
+        }
+
+        return totalFacturado;
+    }
+}
+
