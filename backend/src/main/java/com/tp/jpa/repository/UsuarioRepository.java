@@ -25,7 +25,8 @@ public class UsuarioRepository extends BaseRepository<Usuario> {
 
         try {
             String jpql = "SELECT u FROM Usuario u "
-                    + "WHERE u.mail = :mail AND u.eliminado = false";
+                    + "WHERE LOWER(u.mail) = LOWER(:mail) "
+                    + "AND u.eliminado = false";
 
             TypedQuery<Usuario> query = em.createQuery(jpql, Usuario.class);
             query.setParameter("mail", mail);
