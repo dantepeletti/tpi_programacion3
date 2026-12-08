@@ -15,7 +15,6 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-@EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
 @ToString(callSuper = true, exclude = {"pedidos"})
 public class Usuario extends Base {
 
@@ -25,7 +24,6 @@ public class Usuario extends Base {
     @Column(name = "apellido", nullable = false, length = 50)
     private String apellido;
 
-    @EqualsAndHashCode.Include
     @Column(name = "mail", nullable = false, unique = true, length = 150)
     private String mail;
 

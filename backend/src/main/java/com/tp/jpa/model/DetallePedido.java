@@ -12,7 +12,6 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 @ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
 public class DetallePedido extends Base {
 
     @Column(name = "cantidad",nullable = false)
@@ -21,7 +20,6 @@ public class DetallePedido extends Base {
     @Column(name = "subtotal", nullable = false)
     private Double subtotal;
 
-    @EqualsAndHashCode.Include
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "producto_id",nullable = false)
     private Producto producto;

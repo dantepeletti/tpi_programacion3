@@ -14,10 +14,8 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 @ToString(callSuper = true)
-@EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
 public class Producto extends Base {
 
-    @EqualsAndHashCode.Include
     @Column(name = "nombre", nullable = false,length = 100)
     private String nombre;
 
@@ -36,6 +34,5 @@ public class Producto extends Base {
     @Builder.Default
     @Column(name = "disponible")
     private Boolean disponible = Boolean.TRUE;
-
 
 }

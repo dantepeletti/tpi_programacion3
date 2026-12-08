@@ -18,7 +18,6 @@ import java.util.Set;
 @AllArgsConstructor
 @SuperBuilder
 @ToString(callSuper = true, exclude = {"detalles"})
-@EqualsAndHashCode(callSuper = true)
 public class Pedido extends Base implements Calculable {
 
     @Column(name = "fecha", updatable = false)

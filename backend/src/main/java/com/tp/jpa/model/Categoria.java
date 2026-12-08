@@ -15,10 +15,8 @@ import java.util.Set;
 @AllArgsConstructor
 @SuperBuilder
 @ToString(callSuper = true, exclude = {"productos"})
-@EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
 public class Categoria extends Base {
 
-    @EqualsAndHashCode.Include
     @Column(name = "nombre", nullable = false, unique = true, length = 100)
     private String nombre;
 
