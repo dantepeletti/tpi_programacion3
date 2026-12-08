@@ -1,6 +1,8 @@
 package com.tp.jpa;
 
 import com.tp.jpa.model.Categoria;
+import com.tp.jpa.model.Producto;
+import com.tp.jpa.service.ProductoService;
 import com.tp.jpa.service.CategoriaService;
 import com.tp.jpa.util.JPAUtil;
 
@@ -15,6 +17,7 @@ public class Main {
     private static final Scanner sc = new Scanner(System.in);
 
     private static final CategoriaService categoriaService = new CategoriaService();
+    private static final ProductoService productoService = new ProductoService();
 
     public static void main(String[] args) {
 
@@ -139,11 +142,151 @@ public class Main {
         }
     }
 
+
     private static void menuProductos() {
-        // TODO: Implementar submenú de Productos.
-        // Opciones: 1-Alta  2-Modificar  3-Baja lógica  4-Listado  0-Volver
-        System.out.println("[Productos] → TODO: implementar");
+
+        boolean volver = false;
+
+        while (!volver) {
+
+            System.out.println("\n===== GESTIÓN DE PRODUCTOS =====");
+            System.out.println("1. Registrar producto");
+            System.out.println("2. Modificar producto");
+            System.out.println("3. Dar de baja producto");
+            System.out.println("4. Listar productos");
+            System.out.println("0. Volver");
+            System.out.print("Opción: ");
+
+            String op = sc.nextLine().trim();
+
+            try {
+                switch (op) {
+
+                    case "1": {
+                        System.out.print("Nombre: ");
+                        String nombre = sc.nextLine();
+
+                        System.out.print("Precio: ");
+                        Double precio = Double.parseDouble(sc.nextLine());
+
+                        System.out.print("Descripción: ");
+                        String descripcion = sc.nextLine();
+
+                        System.out.print("Stock: ");
+                        Integer stock = Integer.parseInt(sc.nextLine());
+
+                        System.out.print("Imagen: ");
+                        String imagen = sc.nextLine();
+
+                        boolean disponible = leerDisponible();
+
+                        Producto nuevo = productoService.registrar(
+                                nombre, precio, descripcion,
+                                stock, imagen, disponible
+                        );
+
+                        System.out.println("Producto registrado correctamente.");
+                        System.out.println("ID: " + nuevo.getId());
+                        break;
+                    }
+
+                    case "2": {
+                        System.out.print("ID del producto: ");
+                        Long id = Long.parseLong(sc.nextLine());
+
+                        System.out.print("Nuevo nombre: ");
+                        String nombre = sc.nextLine();
+
+                        System.out.print("Nuevo precio: ");
+                        Double precio = Double.parseDouble(sc.nextLine());
+
+                        System.out.print("Nueva descripción: ");
+                        String descripcion = sc.nextLine();
+
+                        System.out.print("Nuevo stock: ");
+                        Integer stock = Integer.parseInt(sc.nextLine());
+
+                        System.out.print("Nueva imagen: ");
+                        String imagen = sc.nextLine();
+
+                        boolean disponible = leerDisponible();
+
+                        productoService.modificar(
+                                id, nombre, precio, descripcion,
+                                stock, imagen, disponible
+                        );
+
+                        System.out.println("Producto modificado correctamente.");
+                        break;
+                    }
+
+                    case "3": {
+                        System.out.print("ID del producto: ");
+                        Long id = Long.parseLong(sc.nextLine());
+
+                        boolean eliminado = productoService.eliminar(id);
+
+                        if (eliminado) {
+                            System.out.println("Producto dado de baja correctamente.");
+                        } else {
+                            System.out.println("No se encontró el producto.");
+                        }
+                        break;
+                    }
+
+                    case "4": {
+                        List<Producto> productos = productoService.listarActivos();
+
+                        if (productos.isEmpty()) {
+                            System.out.println("No hay productos registrados.");
+                        } else {
+                            System.out.println("\n--- PRODUCTOS ACTIVOS ---");
+
+                            for (Producto producto : productos) {
+                                System.out.println(
+                                        "ID: " + producto.getId()
+                                                + " | Nombre: " + producto.getNombre()
+                                                + " | Precio: " + producto.getPrecio()
+                                                + " | Stock: " + producto.getStock()
+                                                + " | Disponible: " + producto.getDisponible()
+                                );
+                            }
+                        }
+                        break;
+                    }
+
+                    case "0":
+                        volver = true;
+                        break;
+
+                    default:
+                        System.out.println("Opción inválida.");
+                }
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
     }
+
+    private static boolean leerDisponible() {
+
+        System.out.print("¿Está disponible? (S/N): ");
+        String respuesta = sc.nextLine().trim();
+
+        if (respuesta.equalsIgnoreCase("s")) {
+            return true;
+        }
+
+        if (respuesta.equalsIgnoreCase("n")) {
+            return false;
+        }
+
+        throw new IllegalArgumentException(
+                "Ingresá S para sí o N para no."
+        );
+    }
+
 
     private static void menuUsuarios() {
         // TODO: Implementar submenú de Usuarios.
