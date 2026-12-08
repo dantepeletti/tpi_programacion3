@@ -31,7 +31,9 @@ public class CategoriaRepository extends BaseRepository<Categoria> {
         try {
             // JPQL: obtiene los productos activos asociados a una categoría.
             String jpql = "SELECT p FROM Categoria c JOIN c.productos p "
-                    + "WHERE c.id = :categoriaId AND p.eliminado = false";
+                    + "WHERE c.id = :categoriaId "
+                    + "AND c.eliminado = false "
+                    + "AND p.eliminado = false";
 
             return em.createQuery(jpql, Producto.class)
                     .setParameter("categoriaId", categoriaId)
