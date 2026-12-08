@@ -27,6 +27,12 @@ dependencies {
 
     // Base de datos H2 en modo archivo
     implementation 'com.h2database:h2:2.2.224'
+
+    // Hash seguro de contraseñas con BCrypt
+    implementation 'org.springframework.security:spring-security-crypto:6.5.5'
+
+    // Dependencia de logging utilizada por Spring Security
+    implementation 'org.springframework:spring-jcl:6.2.11'
 }
 
 application {

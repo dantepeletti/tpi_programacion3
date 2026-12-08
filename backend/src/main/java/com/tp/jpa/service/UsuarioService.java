@@ -1,7 +1,9 @@
+
 package com.tp.jpa.service;
 
 import com.tp.jpa.model.Usuario;
 import com.tp.jpa.repository.UsuarioRepository;
+import com.tp.jpa.util.PasswordUtil;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,7 +17,7 @@ public class UsuarioService {
     }
 
     public Usuario registrar(String nombre, String apellido, String mail,
-                             String celular, String contrasena) {
+                             String celular, String password) {
 
         if (nombre == null || nombre.isBlank())
             throw new IllegalArgumentException("El nombre no puede estar vacío");
@@ -26,8 +28,8 @@ public class UsuarioService {
         if (mail == null || mail.isBlank())
             throw new IllegalArgumentException("El mail no puede estar vacío");
 
-        if (contrasena == null || contrasena.isBlank())
-            throw new IllegalArgumentException("La contraseña no puede estar vacía");
+        if (password == null || password.isBlank())
+            throw new IllegalArgumentException("El password no puede estar vacío");
 
         nombre = nombre.trim();
         apellido = apellido.trim();
@@ -50,14 +52,14 @@ public class UsuarioService {
                 .apellido(apellido)
                 .mail(mail)
                 .celular(celular)
-                .contraseña(contrasena)
+                .password(PasswordUtil.hashPassword(password))
                 .build();
 
         return usuarioRepo.guardar(usuario);
     }
 
     public Usuario modificar(Long id, String nombre, String apellido, String mail,
-                             String celular, String contrasena) {
+                             String celular, String password) {
 
         if (nombre == null || nombre.isBlank())
             throw new IllegalArgumentException("El nombre no puede estar vacío");
@@ -95,9 +97,10 @@ public class UsuarioService {
         usuario.setMail(mail);
         usuario.setCelular(celular);
 
-        // La contraseña solo se modifica si se proporciona una nueva.
-        if (contrasena != null && !contrasena.isBlank())
-            usuario.setContraseña(contrasena);
+        // El password solo se modifica si se proporciona uno nuevo.
+        if (password != null && !password.isBlank()) {
+            usuario.setPassword(PasswordUtil.hashPassword(password));
+        }
 
         return usuarioRepo.guardar(usuario);
     }
