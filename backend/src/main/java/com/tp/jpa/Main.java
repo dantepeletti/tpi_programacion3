@@ -2,10 +2,13 @@ package com.tp.jpa;
 
 import com.tp.jpa.model.Categoria;
 import com.tp.jpa.model.Producto;
+import com.tp.jpa.model.Usuario;
+import com.tp.jpa.service.UsuarioService;
 import com.tp.jpa.service.ProductoService;
 import com.tp.jpa.service.CategoriaService;
 import com.tp.jpa.util.JPAUtil;
 
+import java.util.Optional;
 import java.util.List;
 import java.util.Scanner;
 /**
@@ -18,6 +21,7 @@ public class Main {
 
     private static final CategoriaService categoriaService = new CategoriaService();
     private static final ProductoService productoService = new ProductoService();
+    private static final UsuarioService usuarioService = new UsuarioService();
 
     public static void main(String[] args) {
 
@@ -288,11 +292,153 @@ public class Main {
     }
 
 
+
     private static void menuUsuarios() {
-        // TODO: Implementar submenú de Usuarios.
-        // Opciones: 1-Alta  2-Modificar  3-Baja lógica  4-Listado  5-Buscar por mail  0-Volver
-        System.out.println("[Usuarios] → TODO: implementar");
+
+        boolean volver = false;
+
+        while (!volver) {
+
+            System.out.println("\n===== GESTIÓN DE USUARIOS =====");
+            System.out.println("1. Registrar usuario");
+            System.out.println("2. Modificar usuario");
+            System.out.println("3. Dar de baja usuario");
+            System.out.println("4. Listar usuarios");
+            System.out.println("5. Buscar usuario por email");
+            System.out.println("0. Volver");
+            System.out.print("Opción: ");
+
+            String op = sc.nextLine().trim();
+
+            try {
+                switch (op) {
+
+                    case "1": {
+                        System.out.print("Nombre: ");
+                        String nombre = sc.nextLine();
+
+                        System.out.print("Apellido: ");
+                        String apellido = sc.nextLine();
+
+                        System.out.print("Email: ");
+                        String mail = sc.nextLine();
+
+                        System.out.print("Celular: ");
+                        String celular = sc.nextLine();
+
+                        System.out.print("Contraseña: ");
+                        String contrasena = sc.nextLine();
+
+                        Usuario nuevo = usuarioService.registrar(
+                                nombre, apellido, mail, celular, contrasena
+                        );
+
+                        System.out.println("Usuario registrado correctamente.");
+                        System.out.println("ID: " + nuevo.getId());
+                        break;
+                    }
+
+                    case "2": {
+                        System.out.print("ID del usuario: ");
+                        Long id = Long.parseLong(sc.nextLine());
+
+                        System.out.print("Nuevo nombre: ");
+                        String nombre = sc.nextLine();
+
+                        System.out.print("Nuevo apellido: ");
+                        String apellido = sc.nextLine();
+
+                        System.out.print("Nuevo email: ");
+                        String mail = sc.nextLine();
+
+                        System.out.print("Nuevo celular: ");
+                        String celular = sc.nextLine();
+
+                        System.out.print("Nueva contraseña (vacío para mantener la actual): ");
+                        String contrasena = sc.nextLine();
+
+                        usuarioService.modificar(
+                                id, nombre, apellido, mail, celular, contrasena
+                        );
+
+                        System.out.println("Usuario modificado correctamente.");
+                        break;
+                    }
+
+                    case "3": {
+                        System.out.print("ID del usuario: ");
+                        Long id = Long.parseLong(sc.nextLine());
+
+                        boolean eliminado = usuarioService.eliminar(id);
+
+                        if (eliminado) {
+                            System.out.println("Usuario dado de baja correctamente.");
+                        } else {
+                            System.out.println("No se encontró el usuario.");
+                        }
+                        break;
+                    }
+
+                    case "4": {
+                        List<Usuario> usuarios = usuarioService.listarActivos();
+
+                        if (usuarios.isEmpty()) {
+                            System.out.println("No hay usuarios registrados.");
+                        } else {
+                            System.out.println("\n--- USUARIOS ACTIVOS ---");
+
+                            for (Usuario usuario : usuarios) {
+                                System.out.println(
+                                        "ID: " + usuario.getId()
+                                                + " | Nombre: " + usuario.getNombre()
+                                                + " | Apellido: " + usuario.getApellido()
+                                                + " | Email: " + usuario.getMail()
+                                                + " | Celular: " + usuario.getCelular()
+                                                + " | Rol: " + usuario.getRol()
+                                );
+                            }
+                        }
+                        break;
+                    }
+
+                    case "5": {
+                        System.out.print("Email del usuario: ");
+                        String mail = sc.nextLine();
+
+                        Optional<Usuario> resultado =
+                                usuarioService.buscarPorMail(mail);
+
+                        if (resultado.isPresent()) {
+                            Usuario usuario = resultado.get();
+
+                            System.out.println("\n--- USUARIO ENCONTRADO ---");
+                            System.out.println("ID: " + usuario.getId());
+                            System.out.println("Nombre: " + usuario.getNombre());
+                            System.out.println("Apellido: " + usuario.getApellido());
+                            System.out.println("Email: " + usuario.getMail());
+                            System.out.println("Celular: " + usuario.getCelular());
+                            System.out.println("Rol: " + usuario.getRol());
+
+                        } else {
+                            System.out.println("No se encontró un usuario con ese email.");
+                        }
+                        break;
+                    }
+
+                    case "0":
+                        volver = true;
+                        break;
+
+                    default:
+                        System.out.println("Opción inválida.");
+                }
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
     }
+
 
     private static void menuPedidos() {
         // TODO: Implementar submenú de Pedidos.
