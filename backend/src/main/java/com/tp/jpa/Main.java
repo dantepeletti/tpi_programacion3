@@ -10,6 +10,7 @@ import com.tp.jpa.service.PedidoService;
 import com.tp.jpa.service.UsuarioService;
 import com.tp.jpa.service.ProductoService;
 import com.tp.jpa.service.CategoriaService;
+import com.tp.jpa.service.ReporteService;
 import com.tp.jpa.util.JPAUtil;
 
 import java.util.Optional;
@@ -30,6 +31,7 @@ public class Main {
     private static final ProductoService productoService = new ProductoService();
     private static final UsuarioService usuarioService = new UsuarioService();
     private static final PedidoService pedidoService = new PedidoService();
+    private static final ReporteService reporteService = new ReporteService();
 
     public static void main(String[] args) {
 
@@ -595,10 +597,124 @@ public class Main {
 
 
     private static void menuReportes() {
-        // TODO: Implementar submenú de Reportes.
-        // Opciones: 1-Productos por categoría  2-Pedidos por usuario
-        //           3-Pedidos por estado  4-Total facturado  0-Volver
-        System.out.println("[Reportes] → TODO: implementar");
+
+        boolean volver = false;
+
+        while (!volver) {
+
+            System.out.println("\n===== REPORTES =====");
+            System.out.println("1. Productos por categoría");
+            System.out.println("2. Pedidos por usuario");
+            System.out.println("3. Pedidos por estado");
+            System.out.println("4. Total facturado");
+            System.out.println("0. Volver");
+            System.out.print("Opción: ");
+
+            String op = sc.nextLine().trim();
+
+            try {
+                switch (op) {
+
+                    case "1": {
+                        System.out.print("ID de la categoría: ");
+                        Long idCategoria = Long.parseLong(sc.nextLine());
+
+                        List<Producto> productos =
+                                reporteService.buscarProductosPorCategoria(idCategoria);
+
+                        if (productos.isEmpty()) {
+                            System.out.println("No hay productos activos en esta categoría.");
+                        } else {
+                            System.out.println("\n--- PRODUCTOS POR CATEGORÍA ---");
+
+                            for (Producto producto : productos) {
+                                System.out.println(
+                                        "ID: " + producto.getId()
+                                                + " | Nombre: " + producto.getNombre()
+                                                + " | Precio: " + producto.getPrecio()
+                                                + " | Stock: " + producto.getStock()
+                                );
+                            }
+                        }
+                        break;
+                    }
+
+                    case "2": {
+                        System.out.print("ID del usuario: ");
+                        Long idUsuario = Long.parseLong(sc.nextLine());
+
+                        List<Pedido> pedidos =
+                                reporteService.buscarPedidosPorUsuario(idUsuario);
+
+                        if (pedidos.isEmpty()) {
+                            System.out.println("El usuario no tiene pedidos registrados.");
+                        } else {
+                            System.out.println("\n--- PEDIDOS POR USUARIO ---");
+
+                            for (Pedido pedido : pedidos) {
+                                System.out.println(
+                                        "ID: " + pedido.getId()
+                                                + " | Estado: " + pedido.getEstado()
+                                                + " | Total: " + pedido.getTotal()
+                                                + " | Forma de pago: " + pedido.getFormaPago()
+                                );
+                            }
+                        }
+                        break;
+                    }
+
+                    case "3": {
+                        System.out.println("\nEstados disponibles:");
+
+                        for (EstadoPedido estado : EstadoPedido.values()) {
+                            System.out.println("- " + estado);
+                        }
+
+                        System.out.print("Estado a consultar: ");
+                        EstadoPedido estado = EstadoPedido.valueOf(
+                                sc.nextLine().trim().toUpperCase()
+                        );
+
+                        List<Pedido> pedidos =
+                                reporteService.buscarPedidosPorEstado(estado);
+
+                        if (pedidos.isEmpty()) {
+                            System.out.println("No hay pedidos para ese estado.");
+                        } else {
+                            System.out.println("\n--- PEDIDOS POR ESTADO ---");
+
+                            for (Pedido pedido : pedidos) {
+                                System.out.println(
+                                        "ID: " + pedido.getId()
+                                                + " | Estado: " + pedido.getEstado()
+                                                + " | Total: " + pedido.getTotal()
+                                                + " | Forma de pago: " + pedido.getFormaPago()
+                                );
+                            }
+                        }
+                        break;
+                    }
+
+                    case "4": {
+                        double total = reporteService.calcularTotalFacturado();
+
+                        System.out.println("\n--- TOTAL FACTURADO ---");
+                        System.out.println("Total: $" + total);
+                        break;
+                    }
+
+                    case "0":
+                        volver = true;
+                        break;
+
+                    default:
+                        System.out.println("Opción inválida.");
+                }
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
     }
 
 }
