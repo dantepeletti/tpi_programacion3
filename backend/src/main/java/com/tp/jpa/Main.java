@@ -3,6 +3,10 @@ package com.tp.jpa;
 import com.tp.jpa.model.Categoria;
 import com.tp.jpa.model.Producto;
 import com.tp.jpa.model.Usuario;
+import com.tp.jpa.model.Pedido;
+import com.tp.jpa.model.enums.EstadoPedido;
+import com.tp.jpa.model.enums.FormaPago;
+import com.tp.jpa.service.PedidoService;
 import com.tp.jpa.service.UsuarioService;
 import com.tp.jpa.service.ProductoService;
 import com.tp.jpa.service.CategoriaService;
@@ -11,6 +15,9 @@ import com.tp.jpa.util.JPAUtil;
 import java.util.Optional;
 import java.util.List;
 import java.util.Scanner;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Clase principal: menú de consola del sistema Food Store.
  * Orden de uso natural: Categorías -> Productos -> Usuarios -> Pedidos.
@@ -22,6 +29,7 @@ public class Main {
     private static final CategoriaService categoriaService = new CategoriaService();
     private static final ProductoService productoService = new ProductoService();
     private static final UsuarioService usuarioService = new UsuarioService();
+    private static final PedidoService pedidoService = new PedidoService();
 
     public static void main(String[] args) {
 
@@ -441,11 +449,150 @@ public class Main {
 
 
     private static void menuPedidos() {
-        // TODO: Implementar submenú de Pedidos.
-        // Opciones: 1-Alta  2-Cambiar estado  3-Baja lógica  4-Listado
-        //           5-Por usuario  6-Por estado  0-Volver
-        System.out.println("[Pedidos] → TODO: implementar");
+
+        boolean volver = false;
+
+        while (!volver) {
+
+            System.out.println("\n===== GESTIÓN DE PEDIDOS =====");
+            System.out.println("1. Crear pedido");
+            System.out.println("2. Cambiar estado");
+            System.out.println("3. Dar de baja pedido");
+            System.out.println("4. Listar pedidos por estado");
+            System.out.println("0. Volver");
+            System.out.print("Opción: ");
+
+            String op = sc.nextLine().trim();
+
+            try {
+                switch (op) {
+
+                    case "1": {
+                        System.out.print("ID del usuario: ");
+                        Long idUsuario = Long.parseLong(sc.nextLine());
+
+                        Map<Long, Integer> productos = new HashMap<>();
+
+                        System.out.println("\n--- PRODUCTOS DEL PEDIDO ---");
+                        System.out.println("Ingresá 0 como ID para finalizar.");
+
+                        while (true) {
+                            System.out.print("ID del producto: ");
+                            Long idProducto = Long.parseLong(sc.nextLine());
+
+                            if (idProducto == 0) {
+                                break;
+                            }
+
+                            System.out.print("Cantidad: ");
+                            Integer cantidad = Integer.parseInt(sc.nextLine());
+
+                            productos.merge(idProducto, cantidad, Integer::sum);
+                        }
+
+                        System.out.println("\nFormas de pago disponibles:");
+                        System.out.println("TARJETA");
+                        System.out.println("TRANSFERENCIA");
+                        System.out.println("EFECTIVO");
+
+                        System.out.print("Forma de pago: ");
+                        FormaPago formaPago = FormaPago.valueOf(
+                                sc.nextLine().trim().toUpperCase()
+                        );
+
+                        Pedido nuevo = pedidoService.crearPedido(
+                                idUsuario, productos, formaPago
+                        );
+
+                        System.out.println("\nPedido creado correctamente.");
+                        System.out.println("ID: " + nuevo.getId());
+                        System.out.println("Estado: " + nuevo.getEstado());
+                        System.out.println("Total: " + nuevo.getTotal());
+                        System.out.println("Forma de pago: " + nuevo.getFormaPago());
+
+                        break;
+                    }
+
+                    case "2": {
+                        System.out.print("ID del pedido: ");
+                        Long idPedido = Long.parseLong(sc.nextLine());
+
+                        System.out.println("\nEstados disponibles:");
+                        for (EstadoPedido estado : EstadoPedido.values()) {
+                            System.out.println("- " + estado);
+                        }
+
+                        System.out.print("Nuevo estado: ");
+                        EstadoPedido nuevoEstado = EstadoPedido.valueOf(
+                                sc.nextLine().trim().toUpperCase()
+                        );
+
+                        Pedido actualizado = pedidoService.cambiarEstado(
+                                idPedido, nuevoEstado
+                        );
+
+                        System.out.println("Estado del pedido actualizado.");
+                        System.out.println("Nuevo estado: " + actualizado.getEstado());
+
+                        break;
+                    }
+
+                    case "3": {
+                        System.out.print("ID del pedido: ");
+                        Long idPedido = Long.parseLong(sc.nextLine());
+
+                        pedidoService.eliminar(idPedido);
+
+                        System.out.println("Pedido dado de baja correctamente.");
+
+                        break;
+                    }
+
+                    case "4": {
+                        System.out.println("\nEstados disponibles:");
+                        for (EstadoPedido estado : EstadoPedido.values()) {
+                            System.out.println("- " + estado);
+                        }
+
+                        System.out.print("Estado a consultar: ");
+                        EstadoPedido estado = EstadoPedido.valueOf(
+                                sc.nextLine().trim().toUpperCase()
+                        );
+
+                        List<Pedido> pedidos = pedidoService.listarPorEstado(estado);
+
+                        if (pedidos.isEmpty()) {
+                            System.out.println("No hay pedidos para ese estado.");
+                        } else {
+                            System.out.println("\n--- PEDIDOS ---");
+
+                            for (Pedido pedido : pedidos) {
+                                System.out.println(
+                                        "ID: " + pedido.getId()
+                                                + " | Estado: " + pedido.getEstado()
+                                                + " | Total: " + pedido.getTotal()
+                                                + " | Forma de pago: " + pedido.getFormaPago()
+                                );
+                            }
+                        }
+
+                        break;
+                    }
+
+                    case "0":
+                        volver = true;
+                        break;
+
+                    default:
+                        System.out.println("Opción inválida.");
+                }
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
     }
+
 
     private static void menuReportes() {
         // TODO: Implementar submenú de Reportes.
