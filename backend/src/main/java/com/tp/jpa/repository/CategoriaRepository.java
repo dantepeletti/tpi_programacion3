@@ -3,6 +3,7 @@ package com.tp.jpa.repository;
 import com.tp.jpa.model.Categoria;
 import com.tp.jpa.model.Producto;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
 
 import java.util.List;
 import java.util.Optional;
@@ -57,4 +58,45 @@ public class CategoriaRepository extends BaseRepository<Categoria> {
             em.close();
         }
     }
+
+
+    public void asociarProducto(Long categoriaId, Long productoId) {
+
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+
+            Categoria categoria = em.find(Categoria.class, categoriaId);
+
+            if (categoria == null || categoria.isEliminado()) {
+                throw new IllegalArgumentException(
+                        "Categoría inexistente o eliminada"
+                );
+            }
+
+            Producto producto = em.find(Producto.class, productoId);
+
+            if (producto == null || producto.isEliminado()) {
+                throw new IllegalArgumentException(
+                        "Producto inexistente o eliminado"
+                );
+            }
+
+            categoria.addProducto(producto);
+
+            tx.commit();
+
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
 }

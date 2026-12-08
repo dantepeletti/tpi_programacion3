@@ -1,4 +1,3 @@
-
 package com.tp.jpa.service;
 
 import com.tp.jpa.model.Categoria;
@@ -113,4 +112,17 @@ public class CategoriaService {
             );
         }
     }
+
+
+    public void asociarProducto(Long categoriaId, Long productoId) {
+
+        if (categoriaId == null || productoId == null) {
+            throw new IllegalArgumentException(
+                    "Los IDs de categoría y producto son obligatorios"
+            );
+        }
+
+        categoriaRepo.asociarProducto(categoriaId, productoId);
+    }
+
 }
