@@ -10,6 +10,7 @@ import com.tp.jpa.repository.*;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.LockModeType;
 
 import java.util.Map;
 import java.util.List;
@@ -107,25 +108,108 @@ public class PedidoService {
         }
     }
 
+
     public Pedido cambiarEstado(Long idPedido, EstadoPedido nuevoEstado) {
 
-        if (idPedido == null)
+        if (idPedido == null) {
             throw new IllegalArgumentException("El ID del pedido es obligatorio");
+        }
 
-        if (nuevoEstado == null)
+        if (nuevoEstado == null) {
             throw new IllegalArgumentException("El nuevo estado es obligatorio");
+        }
 
-        Pedido pedido = pedidoRepo.buscarPorId(idPedido)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Pedido no encontrado"));
+        EntityManager em = JPAUtil.getEntityManagerFactory().createEntityManager();
+        EntityTransaction tx = em.getTransaction();
 
-        if (pedido.isEliminado())
-            throw new IllegalArgumentException("No se puede modificar un pedido eliminado");
+        try {
+            tx.begin();
 
-        pedido.setEstado(nuevoEstado);
+            // Buscar y bloquear el pedido durante la transacción.
+            Pedido pedido = em.find(
+                    Pedido.class,
+                    idPedido,
+                    LockModeType.PESSIMISTIC_WRITE
+            );
 
-        return pedidoRepo.guardar(pedido);
+            if (pedido == null) {
+                throw new IllegalArgumentException("Pedido no encontrado");
+            }
+
+            if (pedido.isEliminado()) {
+                throw new IllegalArgumentException(
+                        "No se puede modificar un pedido eliminado"
+                );
+            }
+
+            EstadoPedido estadoActual = pedido.getEstado();
+
+            // Validar las transiciones permitidas.
+            boolean transicionPermitida = switch (estadoActual) {
+                case PENDIENTE ->
+                        nuevoEstado == EstadoPedido.CONFIRMADO
+                                || nuevoEstado == EstadoPedido.CANCELADO;
+
+                case CONFIRMADO ->
+                        nuevoEstado == EstadoPedido.TERMINADO
+                                || nuevoEstado == EstadoPedido.CANCELADO;
+
+                case TERMINADO, CANCELADO -> false;
+            };
+
+            if (!transicionPermitida) {
+                throw new IllegalArgumentException(
+                        "Transición de estado no permitida: "
+                                + estadoActual + " -> " + nuevoEstado
+                );
+            }
+
+            // Si se cancela, reponer el stock de cada producto.
+            if (nuevoEstado == EstadoPedido.CANCELADO) {
+
+                for (var detalle : pedido.getDetalles()) {
+
+                    Producto producto = detalle.getProducto();
+                    Integer cantidad = detalle.getCantidad();
+
+                    if (producto == null || cantidad == null || cantidad <= 0) {
+                        throw new IllegalStateException(
+                                "El pedido contiene un detalle inválido"
+                        );
+                    }
+
+                    if (producto.getStock() == null || producto.getStock() < 0) {
+                        throw new IllegalStateException(
+                                "El stock del producto es inválido"
+                        );
+                    }
+
+                    producto.setStock(
+                            Math.addExact(producto.getStock(), cantidad)
+                    );
+                }
+            }
+
+            // Actualizar el estado.
+            pedido.setEstado(nuevoEstado);
+
+            tx.commit();
+
+            return pedido;
+
+        } catch (RuntimeException e) {
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
     }
+
 
     public void eliminar(Long idPedido) {
 
