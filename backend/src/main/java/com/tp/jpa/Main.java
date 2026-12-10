@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.HashMap;
 import java.util.Map;
+import java.math.BigDecimal;
 
 /**
  * Clase principal: menú de consola del sistema Food Store.
@@ -34,6 +35,7 @@ public class Main {
     private static final ReporteService reporteService = new ReporteService();
 
     public static void main(String[] args) {
+
 
         boolean salir = false;
         while (!salir) {
@@ -181,7 +183,7 @@ public class Main {
                         String nombre = sc.nextLine();
 
                         System.out.print("Precio: ");
-                        Double precio = Double.parseDouble(sc.nextLine());
+                        BigDecimal precio = new BigDecimal(sc.nextLine().trim());
 
                         System.out.print("Descripción: ");
                         String descripcion = sc.nextLine();
@@ -212,7 +214,7 @@ public class Main {
                         String nombre = sc.nextLine();
 
                         System.out.print("Nuevo precio: ");
-                        Double precio = Double.parseDouble(sc.nextLine());
+                        BigDecimal precio = new BigDecimal(sc.nextLine().trim());
 
                         System.out.print("Nueva descripción: ");
                         String descripcion = sc.nextLine();
@@ -696,7 +698,7 @@ public class Main {
                     }
 
                     case "4": {
-                        double total = reporteService.calcularTotalFacturado();
+                        BigDecimal total = reporteService.calcularTotalFacturado();
 
                         System.out.println("\n--- TOTAL FACTURADO ---");
                         System.out.println("Total: $" + total);

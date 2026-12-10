@@ -10,6 +10,8 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "pedidos")
 @Getter
@@ -29,9 +31,9 @@ public class Pedido extends Base implements Calculable {
     @Builder.Default
     private EstadoPedido estado = EstadoPedido.PENDIENTE;
 
-    @Column(name = "total", nullable = false)
     @Builder.Default
-    private Double total = 0.0;
+    @Column(name = "total", nullable = false, precision = 12, scale = 2)
+    private BigDecimal total = BigDecimal.ZERO;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "forma_pago",nullable = false, length = 20)
@@ -43,22 +45,25 @@ public class Pedido extends Base implements Calculable {
     private Set<DetallePedido> detalles = new HashSet<>();
 
     public void addDetallePedido(int cantidad, Producto producto) {
+        BigDecimal subtotal = producto.getPrecio()
+                .multiply(BigDecimal.valueOf(cantidad));
+
         DetallePedido detalle = DetallePedido.builder()
                 .cantidad(cantidad)
                 .producto(producto)
-                .subtotal(producto.getPrecio() * cantidad)
+                .subtotal(subtotal)
                 .build();
 
         this.detalles.add(detalle);
-        this.total += detalle.getSubtotal();
+        this.total = this.total.add(subtotal);
     }
 
     @Override
     public void calcularTotal() {
-        double acumulador = 0.0;
+        BigDecimal acumulador = BigDecimal.ZERO;
         for (DetallePedido detalle : detalles) {
             if (detalle.getSubtotal() != null) {
-                acumulador += detalle.getSubtotal();
+                acumulador = acumulador.add(detalle.getSubtotal());
             }
         }
         this.total = acumulador;

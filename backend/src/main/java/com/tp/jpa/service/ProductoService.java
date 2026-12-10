@@ -4,7 +4,8 @@ import com.tp.jpa.model.Producto;
 import com.tp.jpa.repository.ProductoRepository;
 
 import java.util.List;
-import java.util.Optional;
+
+import java.math.BigDecimal;
 
 public class ProductoService {
 
@@ -16,7 +17,7 @@ public class ProductoService {
 
     public Producto registrar(
             String nombre,
-            Double precio,
+            BigDecimal precio,
             String descripcion,
             Integer stock,
             String imagen,
@@ -36,7 +37,7 @@ public class ProductoService {
         return productoRepo.guardar(producto);
     }
 
-    private void validarProducto(String nombre, Double precio, Integer stock) {
+    private void validarProducto(String nombre, BigDecimal precio, Integer stock) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre del producto no puede estar vacío");
         }
@@ -45,7 +46,7 @@ public class ProductoService {
             throw new IllegalArgumentException("El nombre no puede superar los 100 caracteres");
         }
 
-        if (precio == null || precio <= 0) {
+        if (precio == null || precio.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("El precio debe ser mayor que cero");
         }
 
@@ -57,7 +58,7 @@ public class ProductoService {
     public Producto modificar(
             Long id,
             String nombre,
-            Double precio,
+            BigDecimal precio,
             String descripcion,
             Integer stock,
             String imagen,

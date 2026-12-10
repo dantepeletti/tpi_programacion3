@@ -8,6 +8,7 @@ import com.tp.jpa.model.enums.EstadoPedido;
 import com.tp.jpa.repository.PedidoRepository;
 import com.tp.jpa.repository.UsuarioRepository;
 import com.tp.jpa.repository.CategoriaRepository;
+import java.math.BigDecimal;
 
 import java.util.List;
 
@@ -49,16 +50,16 @@ public class ReporteService {
     }
 
     // 3. CALCULAR TOTAL FACTURADO
-    public double calcularTotalFacturado() {
+    public BigDecimal calcularTotalFacturado() {
 
         List<Pedido> pedidosTerminados =
                 pedidoRepo.buscarPorEstado(EstadoPedido.TERMINADO);
 
-        double totalFacturado = 0.0;
+        BigDecimal totalFacturado = BigDecimal.ZERO;
 
         for (Pedido pedido : pedidosTerminados) {
             if (pedido.getTotal() != null) {
-                totalFacturado += pedido.getTotal();
+                totalFacturado = totalFacturado.add(pedido.getTotal());
             }
         }
 

@@ -6,6 +6,8 @@ import jakarta.persistence.Table;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "productos")
 @Getter
@@ -19,8 +21,8 @@ public class Producto extends Base {
     @Column(name = "nombre", nullable = false,length = 100)
     private String nombre;
 
-    @Column(name = "precio", nullable = false)
-    private Double precio;
+    @Column(name = "precio", nullable = false, precision = 12, scale = 2)
+    private BigDecimal precio;
 
     @Column(name = "descripcion",length = 500)
     private String descripcion;
