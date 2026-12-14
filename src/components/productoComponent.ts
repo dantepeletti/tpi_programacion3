@@ -5,12 +5,20 @@ import {
     agregarProductoAlCarrito
 } from "../services/carritoService.js";
 
+import {
+    getUsuarioLogueado
+} from "../utils/auth.js";
+
 export function renderProductos(productos: IProducto[]): void {
 
     const listaProductos =
         document.querySelector<HTMLElement>("#listaProductos");
 
     if (!listaProductos) return;
+
+    const usuario = getUsuarioLogueado();
+    const puedeComprar =
+        usuario !== null && usuario.rol !== "ADMIN";
 
     listaProductos.innerHTML = "";
 
@@ -37,13 +45,15 @@ export function renderProductos(productos: IProducto[]): void {
                     $${producto.precio}
                 </p>
 
-                <button
-                    class="btn-agregar"
-                    data-id="${producto.id}"
-                    ${sinStock ? "disabled" : ""}
-                >
-                    ${sinStock ? "Sin stock" : "Agregar al carrito"}
-                </button>
+                ${puedeComprar ? `
+                    <button
+                        class="btn-agregar"
+                        data-id="${producto.id}"
+                        ${sinStock ? "disabled" : ""}
+                    >
+                        ${sinStock ? "Sin stock" : "Agregar al carrito"}
+                    </button>
+                ` : ""}
 
             </article>
         `;
@@ -71,11 +81,8 @@ export function renderProductos(productos: IProducto[]): void {
                 await agregarProductoAlCarrito(producto);
 
             if (mensaje) {
-
                 alert(mensaje);
-
                 return;
-
             }
 
             alert("Producto agregado al carrito.");
