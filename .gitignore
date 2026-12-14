@@ -1,8 +1,15 @@
+
 # Node.js
 node_modules/
 dist/
 .env
 .env.*
+
+# Archivos generados por TypeScript
+*.js
+*.js.map
+*.d.ts
+*.d.ts.map
 
 # IntelliJ IDEA
 .idea/

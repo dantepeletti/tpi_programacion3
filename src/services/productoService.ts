@@ -1,39 +1,33 @@
+
 import type { IProducto } from "../types/IProducto.js";
-import { guardarDatos } from "../utils/localStorage.js";
-
-export async function getProductos(): Promise<IProducto[]> {
-    const response = await fetch("/data/productos.json");
-
-    if (!response.ok) {
-        throw new Error("No se pudieron cargar los productos.");
-    }
-
-    return await response.json();
-}
+import { guardarDatos, obtenerDatos } from "../utils/localStorage.js";
 
 const PRODUCTOS_KEY = "productos";
 
-export function guardarProductos(
-    productos: IProducto[]
-): void {
-
-    guardarDatos(PRODUCTOS_KEY, productos);
-
-}
-
-export async function obtenerProductosAdmin(): Promise<IProducto[]> {
+export async function getProductos(): Promise<IProducto[]> {
 
     const productosStorage =
-        localStorage.getItem(PRODUCTOS_KEY);
+        obtenerDatos<IProducto[]>(PRODUCTOS_KEY);
 
     if (productosStorage) {
 
-        return JSON.parse(productosStorage);
+        return productosStorage;
 
     }
 
-    const productos =
-        await getProductos();
+    const response =
+        await fetch("/data/productos.json");
+
+    if (!response.ok) {
+
+        throw new Error(
+            "No se pudieron cargar los productos."
+        );
+
+    }
+
+    const productos: IProducto[] =
+        await response.json();
 
     guardarProductos(productos);
 
@@ -41,25 +35,36 @@ export async function obtenerProductosAdmin(): Promise<IProducto[]> {
 
 }
 
-export async function eliminarProducto(
-    id: number
-): Promise<void> {
+export async function obtenerProductosAdmin(): Promise<IProducto[]> {
+
+    return await getProductos();
+
+}
+
+export function guardarProductos(productos: IProducto[]): void {
+
+    guardarDatos(
+        PRODUCTOS_KEY,
+        productos
+    );
+
+}
+
+export async function eliminarProducto(id: number): Promise<void> {
 
     const productos =
         await obtenerProductosAdmin();
 
-    const nuevos =
+    const nuevosProductos =
         productos.filter(
             producto => producto.id !== id
         );
 
-    guardarProductos(nuevos);
+    guardarProductos(nuevosProductos);
 
 }
 
-export async function agregarProducto(
-    producto: IProducto
-): Promise<void> {
+export async function agregarProducto(producto: IProducto): Promise<void> {
 
     const productos =
         await obtenerProductosAdmin();
@@ -70,17 +75,14 @@ export async function agregarProducto(
 
 }
 
-export async function editarProducto(
-    productoEditado: IProducto
-): Promise<void> {
+export async function editarProducto(productoEditado: IProducto): Promise<void> {
 
     const productos =
         await obtenerProductosAdmin();
 
     const indice =
         productos.findIndex(
-            producto =>
-                producto.id === productoEditado.id
+            producto => producto.id === productoEditado.id
         );
 
     if (indice === -1) {
@@ -89,8 +91,7 @@ export async function editarProducto(
 
     }
 
-    productos[indice] =
-        productoEditado;
+    productos[indice] = productoEditado;
 
     guardarProductos(productos);
 

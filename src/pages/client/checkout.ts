@@ -4,9 +4,18 @@ import {
     vaciarCarrito
 } from "../../services/carritoService.js";
 
-import { guardarPedido } from "../../services/pedidoService.js";
+import {
+    guardarPedido
+} from "../../services/pedidoService.js";
 
-import { obtenerDatos } from "../../utils/localStorage.js";
+import {
+    obtenerProductosAdmin,
+    guardarProductos
+} from "../../services/productoService.js";
+
+import {
+    obtenerDatos
+} from "../../utils/localStorage.js";
 
 import type { IPedido } from "../../types/IPedido.js";
 import type { IUser } from "../../types/IUser.js";
@@ -30,41 +39,23 @@ if (contenedor) {
 
         contenedor.innerHTML += `
             <article class="detalle-item">
-
                 <h3>${item.producto.nombre}</h3>
-
-                <p>
-                    Cantidad:
-                    ${item.cantidad}
-                </p>
-
-                <p>
-                    Precio unitario:
-                    $${item.producto.precio}
-                </p>
-
-                <p>
-                    Subtotal:
-                    $${subtotal}
-                </p>
-
+                <p>Cantidad: ${item.cantidad}</p>
+                <p>Precio unitario: $${item.producto.precio}</p>
+                <p>Subtotal: $${subtotal}</p>
             </article>
         `;
 
     });
 
-    contenedor.innerHTML += `
-        <hr>
-
-        <h2>Total: $${total}</h2>
-    `;
+    contenedor.innerHTML += `<hr><h2>Total: $${total}</h2>`;
 
 }
 
 const botonConfirmar =
     document.querySelector<HTMLButtonElement>("#btnConfirmar");
 
-botonConfirmar?.addEventListener("click", () => {
+botonConfirmar?.addEventListener("click", async () => {
 
     const usuario =
         obtenerDatos<IUser>("userData");
@@ -80,10 +71,18 @@ botonConfirmar?.addEventListener("click", () => {
 
     }
 
-    const selectFormaPago =
-    document.querySelector<HTMLSelectElement>("#formaPago");
+    if (carrito.length === 0) {
 
-    if (!selectFormaPago) {
+        alert("El carrito está vacío.");
+
+        return;
+
+    }
+
+    const selectFormaPago =
+        document.querySelector<HTMLSelectElement>("#formaPago");
+
+    if (!selectFormaPago || !selectFormaPago.value) {
 
         alert("Seleccione una forma de pago.");
 
@@ -91,57 +90,122 @@ botonConfirmar?.addEventListener("click", () => {
 
     }
 
-const formaPago: FormaPago =
-    selectFormaPago.value as FormaPago;
+    const formaPago: FormaPago =
+        selectFormaPago.value as FormaPago;
 
-    const pedido: IPedido = {
+    try {
 
-        id: Date.now(),
+        const productos =
+            await obtenerProductosAdmin();
 
-        fecha: new Date().toISOString(),
+        // Verificar disponibilidad de todos los productos.
+        for (const item of carrito) {
 
-        estado: "PENDIENTE",
+            const productoActual =
+                productos.find(
+                    producto => producto.id === item.producto.id
+                );
 
-        total: obtenerTotalCarrito(),
+            if (!productoActual) {
 
-        formaPago,
+                alert(
+                    `El producto ${item.producto.nombre} ya no está disponible.`
+                );
 
-        detalles: carrito.map(item => ({
+                return;
 
-            cantidad: item.cantidad,
+            }
 
-            subtotal:
-                item.producto.precio * item.cantidad,
+            if (
+                !productoActual.disponible ||
+                productoActual.stock < item.cantidad
+            ) {
 
-            producto: item.producto
+                alert(
+                    `Stock insuficiente para ${productoActual.nombre}. Stock disponible: ${productoActual.stock}.`
+                );
 
-        })),
+                return;
 
-        usuarioDto: {
-
-            id: usuario.id,
-
-            nombre: usuario.nombre,
-
-            apellido: usuario.apellido,
-
-            mail: usuario.mail,
-
-            celular: usuario.celular,
-
-            rol: usuario.rol
+            }
 
         }
 
-    };
+        // Descontar el stock de los productos.
+        for (const item of carrito) {
 
-    guardarPedido(pedido);
+            const productoActual =
+                productos.find(
+                    producto => producto.id === item.producto.id
+                );
 
-    vaciarCarrito();
+            if (productoActual) {
 
-    alert("Pedido realizado correctamente.");
+                productoActual.stock -= item.cantidad;
 
-    window.location.href =
-        "/src/pages/client/pedidos.html";
+            }
+
+        }
+
+        // Guardar los productos actualizados.
+        guardarProductos(productos);
+
+        const pedido: IPedido = {
+
+            id: Date.now(),
+
+            fecha: new Date().toISOString(),
+
+            estado: "PENDIENTE",
+
+            total: obtenerTotalCarrito(),
+
+            formaPago,
+
+            detalles: carrito.map(item => ({
+
+                cantidad: item.cantidad,
+
+                subtotal:
+                    item.producto.precio * item.cantidad,
+
+                producto: item.producto
+
+            })),
+
+            usuarioDto: {
+
+                id: usuario.id,
+                nombre: usuario.nombre,
+                apellido: usuario.apellido,
+                mail: usuario.mail,
+                celular: usuario.celular,
+                rol: usuario.rol
+
+            }
+
+        };
+
+        guardarPedido(pedido);
+
+        vaciarCarrito();
+
+        alert("Pedido realizado correctamente.");
+
+        window.location.href =
+            "/src/pages/client/pedidos.html";
+
+    } catch (error) {
+
+        console.error(
+            "Error al confirmar el pedido:",
+            error
+        );
+
+        alert(
+            "Ocurrió un error al procesar el pedido."
+        );
+
+    }
 
 });

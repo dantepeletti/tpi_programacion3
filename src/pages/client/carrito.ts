@@ -31,15 +31,21 @@ function actualizarVista(): void {
 function agregarEventos(): void {
 
     document.querySelectorAll(".btn-sumar")
-        .forEach((boton) => {
+        .forEach(boton => {
 
-            boton.addEventListener("click", () => {
+            boton.addEventListener("click", async () => {
 
                 const id = Number(
                     boton.getAttribute("data-id")
                 );
 
-                aumentarCantidad(id);
+                const mensaje = await aumentarCantidad(id);
+
+                if (mensaje) {
+
+                    alert(mensaje);
+
+                }
 
                 actualizarVista();
 
@@ -48,7 +54,7 @@ function agregarEventos(): void {
         });
 
     document.querySelectorAll(".btn-restar")
-        .forEach((boton) => {
+        .forEach(boton => {
 
             boton.addEventListener("click", () => {
 
@@ -65,7 +71,7 @@ function agregarEventos(): void {
         });
 
     document.querySelectorAll(".btn-eliminar")
-        .forEach((boton) => {
+        .forEach(boton => {
 
             boton.addEventListener("click", () => {
 
@@ -102,6 +108,7 @@ botonFinalizar?.addEventListener("click", () => {
     if (obtenerCarrito().length === 0) {
 
         alert("El carrito está vacío.");
+
         return;
 
     }
