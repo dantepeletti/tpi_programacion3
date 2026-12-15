@@ -5,6 +5,7 @@
     --color-primary-dark: #A61103;
     --color-accent: #F27F1B;
     --color-accent-strong: #F24405;
+    --color-product-hover: #eec2b7;
 
     /* Estados */
     --color-success: #59b45e;
@@ -49,6 +50,7 @@ body{
     --color-text: #F2F2F2;
     --color-text-light: #FFFFFF;
     --color-text-muted: #C0C0C0;
+    --color-product-hover: #5f4640;
 
     --shadow: 0 0 0 1px rgba(255,255,255,.05), 0 10px 25px rgba(0,0,0,.25);
 }
@@ -204,6 +206,7 @@ aside h2{
 
 .producto:hover{
     transform:translateY(-6px);
+    background: var(--color-product-hover);
 }
 
 .producto img{
@@ -219,12 +222,8 @@ aside h2{
     padding-right:18px;
 }
 
-.producto button{
-    margin:0 18px 18px;
-    width:calc(100% - 36px);
-}
-
 .producto h3{
+    padding-top: 12px;
     margin-bottom:10px;
     color:var(--color-primary);
 }
@@ -249,7 +248,8 @@ aside h2{
 }
 
 .producto button{
-    width:100%;
+    width:calc(100% - 36px);
+    margin: 0 18px 18px;
     padding:12px;
     background:var(--color-primary);
     color: var(--color-text-light);
