@@ -1,4 +1,6 @@
 import { renderCarrito } from "../../components/carritoComponent.js";
+import { inicializarTema } from "../../utils/tema.js";
+
 import {
     obtenerCarrito,
     obtenerTotalCarrito,
@@ -8,7 +10,10 @@ import {
     vaciarCarrito
 } from "../../services/carritoService.js";
 
+inicializarTema();
+
 function actualizarVista(): void {
+
 
     const carrito = obtenerCarrito();
 

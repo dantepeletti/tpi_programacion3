@@ -1,5 +1,7 @@
 import {obtenerCategoriasAdmin, agregarCategoria, editarCategoria, eliminarCategoria } from "../../services/categoriaService.js";
 import {renderCategoriasAdmin} from "../../components/categoriaAdminComponent.js";
+import { inicializarTema } from "../../utils/tema.js";
+
 
 const formulario =
     document.querySelector<HTMLFormElement>("#formCategoria");
@@ -9,6 +11,8 @@ const inputId =
 
 const inputNombre =
     document.querySelector<HTMLInputElement>("#nombre");
+
+inicializarTema();
 
 const inputDescripcion =
     document.querySelector<HTMLTextAreaElement>("#descripcion");

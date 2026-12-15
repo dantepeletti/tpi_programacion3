@@ -1,24 +1,25 @@
-:root{
-    --color-primary-hover:#ff5e00;
-    --color-primary:#f88d53;
+:root {
+    --color-primary-hover: #ff5e00;
+    --color-primary: #f88d53;
 
-    --color-success-hover:#42e647;
-    --color-danger-hover:#d32f2f;
-    --color-danger:#c05050;
-    --color-success:#59b45e;
+    --color-success-hover: #42e647;
+    --color-danger-hover: #d32f2f;
+    --color-danger: #c05050;
+    --color-success: #59b45e;
 
-    --color-background:#f5f5f5;
-    --color-card:#ffceb4;
-    --color-border:#d6d6d6;
+    --color-background: #f5f5f5;
+    --color-card: #ffceb4;
+    --color-surface: #ffffff;
+    --color-border: #d6d6d6;
 
-    --color-text:#333333;
-    --color-text-light:#ffffff;
+    --color-text: #333333;
+    --color-text-light: #ffffff;
+    --color-text-muted: #555555;
 
     --shadow: 0 0 0 1px rgba(0,0,0,.08), 0 15px 35px rgba(0,0,0,.25);
 
-    --radius:12px;
-
-    --transition:0.4s ease;
+    --radius: 12px;
+    --transition: 0.4s ease;
 }
 
 *{
@@ -31,6 +32,21 @@ body{
     font-family:Arial, Helvetica, sans-serif;
     background:var(--color-background);
     color:var(--color-text);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-background: #312c25;
+    --color-card: #4d3726;
+    --color-surface: #242424;
+    --color-border: #444444;
+
+    --color-text: #eeeeee;
+    --color-text-light: #ffffff;
+    --color-text-muted: #bbbbbb;
+
+    --shadow: 0 0 0 1px rgba(255,255,255,.04), 0 10px 25px rgba(0,0,0,.35);
 }
 
 a{
@@ -1036,4 +1052,73 @@ main>a:hover{
 
 main > hr{
     display:none;
+}
+
+/* MODO OSCURO */
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Superficies que originalmente tenían fondo blanco */
+
+[data-theme="dark"] .resumen-carrito,
+[data-theme="dark"] .checkout-card,
+[data-theme="dark"] .pedido,
+[data-theme="dark"] .pedido-admin,
+[data-theme="dark"] .producto-admin,
+[data-theme="dark"] #formProducto,
+[data-theme="dark"] .categoria-admin,
+[data-theme="dark"] #formCategoria,
+[data-theme="dark"] #form-login,
+[data-theme="dark"] #form-registro {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* Textos secundarios */
+
+[data-theme="dark"] .descripcion,
+[data-theme="dark"] .pedido p,
+[data-theme="dark"] .pedido-admin p,
+[data-theme="dark"] .producto-admin p,
+[data-theme="dark"] .categoria-admin p,
+[data-theme="dark"] #form-login h2,
+[data-theme="dark"] #form-login p,
+[data-theme="dark"] #form-registro h2,
+[data-theme="dark"] #form-registro p {
+    color: var(--color-text-muted);
+}
+
+/* Elementos internos */
+
+[data-theme="dark"] .pedido li {
+    color: var(--color-text);
+}
+
+[data-theme="dark"] .button-back {
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+/* Botón para cambiar el tema */
+
+#btn-tema {
+    padding: 10px 14px;
+    background: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    font-weight: bold;
+}
+
+#btn-tema:hover {
+    background: var(--color-card);
 }

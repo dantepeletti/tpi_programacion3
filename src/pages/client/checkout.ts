@@ -17,9 +17,13 @@ import {
     obtenerDatos
 } from "../../utils/localStorage.js";
 
+import { inicializarTema } from "../../utils/tema.js";
+
 import type { IPedido } from "../../types/IPedido.js";
 import type { IUser } from "../../types/IUser.js";
 import type { FormaPago } from "../../types/FormaPago.js";
+
+inicializarTema();
 
 const contenedor =
     document.querySelector<HTMLDivElement>("#detallePedido");
@@ -27,6 +31,7 @@ const contenedor =
 const carrito = obtenerCarrito();
 
 if (contenedor) {
+
 
     let total = 0;
 

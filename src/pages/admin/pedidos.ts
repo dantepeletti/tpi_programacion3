@@ -1,5 +1,8 @@
 import {getPedidos, editarPedido} from "../../services/pedidoService.js";
 import {renderPedidosAdmin} from "../../components/pedidoAdminComponent.js";
+import { inicializarTema } from "../../utils/tema.js";
+
+inicializarTema();
 
 async function actualizarVista(): Promise<void> {
 

@@ -1,10 +1,14 @@
 import { obtenerPedidos } from "../../services/pedidoService.js";
 import { obtenerDatos } from "../../utils/localStorage.js";
+import { inicializarTema } from "../../utils/tema.js";
 
 import type { IUser } from "../../types/IUser.js";
 
+inicializarTema();
+
 const contenedor =
     document.querySelector<HTMLDivElement>("#listaPedidos");
+
 
 const usuario =
     obtenerDatos<IUser>("userData");

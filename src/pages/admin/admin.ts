@@ -2,9 +2,12 @@ import { obtenerDatos } from "../../utils/localStorage.js";
 import type { IUser } from "../../types/IUser.js";
 import { getPedidos } from "../../services/pedidoService.js";
 import { renderPedidosAdmin } from "../../components/pedidoAdminComponent.js";
+import { inicializarTema } from "../../utils/tema.js";
 
 const usuario =
     obtenerDatos<IUser>("userData");
+
+inicializarTema();
 
 if (!usuario) {
 

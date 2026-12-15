@@ -13,6 +13,10 @@ import {
     renderProductosAdmin
 } from "../../components/productoAdminComponent.js";
 
+import { inicializarTema } from "../../utils/tema.js";
+
+inicializarTema();
+
 const formulario =
     document.querySelector<HTMLFormElement>("#formProducto");
 
