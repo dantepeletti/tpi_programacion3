@@ -2,26 +2,38 @@ import type { IProducto } from "../types/IProducto.js";
 import { guardarDatos, obtenerDatos } from "../utils/localStorage.js";
 
 const PRODUCTOS_KEY = "productos";
-const PRODUCTOS_MIGRACION_KEY = "productos_migracion_v1";
+const PRODUCTOS_JSON_IDS_KEY = "productos_json_ids_v1";
 
 export async function getProductos(): Promise<IProducto[]> {
 
     const productosStorage =
         obtenerDatos<IProducto[]>(PRODUCTOS_KEY);
 
-    const migracionRealizada =
-        obtenerDatos<boolean>(PRODUCTOS_MIGRACION_KEY);
+    let response: Response;
 
-    if (productosStorage && migracionRealizada) {
+    try {
 
-        return productosStorage;
+        response = await fetch("/data/productos.json");
+
+    } catch (error) {
+
+        if (productosStorage) {
+
+            return productosStorage;
+
+        }
+
+        throw error;
 
     }
 
-    const response =
-        await fetch("/data/productos.json");
-
     if (!response.ok) {
+
+        if (productosStorage) {
+
+            return productosStorage;
+
+        }
 
         throw new Error(
             "No se pudieron cargar los productos."
@@ -32,43 +44,65 @@ export async function getProductos(): Promise<IProducto[]> {
     const productosJSON: IProducto[] =
         await response.json();
 
-    // Primera carga: guardar directamente los productos del JSON.
+    // Primera carga: guardar los productos iniciales y registrar sus IDs.
     if (!productosStorage) {
 
         guardarProductos(productosJSON);
 
         guardarDatos(
-            PRODUCTOS_MIGRACION_KEY,
-            true
+            PRODUCTOS_JSON_IDS_KEY,
+            productosJSON.map(producto => producto.id)
         );
 
         return productosJSON;
 
     }
 
-    // Migración única: incorporar productos faltantes sin sobrescribir
-    // los productos existentes ni recuperar los que se eliminen después.
+    // Registrar qué IDs del JSON ya fueron incorporados alguna vez.
+    // Así, los productos eliminados por el administrador no se recuperan.
+    const idsRegistrados =
+        obtenerDatos<number[]>(PRODUCTOS_JSON_IDS_KEY) ?? [];
+
+    const idsRegistradosSet =
+        new Set(idsRegistrados);
+
     const idsExistentes =
         new Set(productosStorage.map(producto => producto.id));
 
-    const productosFaltantes =
+    // Incorporar solamente productos nuevos del JSON.
+    const productosNuevos =
         productosJSON.filter(
-            producto => !idsExistentes.has(producto.id)
+            producto =>
+                !idsRegistradosSet.has(producto.id) &&
+                !idsExistentes.has(producto.id)
         );
 
-    const productosActualizados = [
-        ...productosStorage,
-        ...productosFaltantes
+    if (productosNuevos.length > 0) {
+
+        guardarProductos([
+            ...productosStorage,
+            ...productosNuevos
+        ]);
+
+    }
+
+    // Actualizar el registro incluso si algunos productos ya estaban guardados.
+    const idsActualizados = [
+        ...new Set([
+            ...idsRegistrados,
+            ...productosJSON.map(producto => producto.id)
+        ])
     ];
 
-    guardarProductos(productosActualizados);
-
     guardarDatos(
-        PRODUCTOS_MIGRACION_KEY,
-        true
+        PRODUCTOS_JSON_IDS_KEY,
+        idsActualizados
     );
 
-    return productosActualizados;
+    return [
+        ...productosStorage,
+        ...productosNuevos
+    ];
 
 }
 
