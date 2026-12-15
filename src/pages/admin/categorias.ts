@@ -81,6 +81,11 @@ function agregarEventos(): void {
                 inputDescripcion!.value =
                     categoria.descripcion;
 
+                formulario?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
             });
 
         });

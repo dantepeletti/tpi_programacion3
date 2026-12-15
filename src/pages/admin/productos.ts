@@ -147,6 +147,10 @@ function agregarEventos(): void {
                         producto.categoria.id.toString();
 
                 }
+                formulario?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
 
             });
 
