@@ -1,15 +1,18 @@
-
 import type { IProducto } from "../types/IProducto.js";
 import { guardarDatos, obtenerDatos } from "../utils/localStorage.js";
 
 const PRODUCTOS_KEY = "productos";
+const PRODUCTOS_MIGRACION_KEY = "productos_migracion_v1";
 
 export async function getProductos(): Promise<IProducto[]> {
 
     const productosStorage =
         obtenerDatos<IProducto[]>(PRODUCTOS_KEY);
 
-    if (productosStorage) {
+    const migracionRealizada =
+        obtenerDatos<boolean>(PRODUCTOS_MIGRACION_KEY);
+
+    if (productosStorage && migracionRealizada) {
 
         return productosStorage;
 
@@ -26,12 +29,46 @@ export async function getProductos(): Promise<IProducto[]> {
 
     }
 
-    const productos: IProducto[] =
+    const productosJSON: IProducto[] =
         await response.json();
 
-    guardarProductos(productos);
+    // Primera carga: guardar directamente los productos del JSON.
+    if (!productosStorage) {
 
-    return productos;
+        guardarProductos(productosJSON);
+
+        guardarDatos(
+            PRODUCTOS_MIGRACION_KEY,
+            true
+        );
+
+        return productosJSON;
+
+    }
+
+    // Migración única: incorporar productos faltantes sin sobrescribir
+    // los productos existentes ni recuperar los que se eliminen después.
+    const idsExistentes =
+        new Set(productosStorage.map(producto => producto.id));
+
+    const productosFaltantes =
+        productosJSON.filter(
+            producto => !idsExistentes.has(producto.id)
+        );
+
+    const productosActualizados = [
+        ...productosStorage,
+        ...productosFaltantes
+    ];
+
+    guardarProductos(productosActualizados);
+
+    guardarDatos(
+        PRODUCTOS_MIGRACION_KEY,
+        true
+    );
+
+    return productosActualizados;
 
 }
 
