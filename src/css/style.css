@@ -1,23 +1,27 @@
 :root {
-    --color-primary-hover: #ff5e00;
-    --color-primary: #f88d53;
+    /* Identidad visual FoodStore */
+    --color-primary: #F25C05;
+    --color-primary-hover: #D92B04;
+    --color-primary-dark: #A61103;
+    --color-accent: #F27F1B;
+    --color-accent-strong: #F24405;
 
-    --color-success-hover: #42e647;
-    --color-danger-hover: #d32f2f;
-    --color-danger: #c05050;
+    /* Estados */
     --color-success: #59b45e;
+    --color-success-hover: #42e647;
+    --color-danger: #A61103;
+    --color-danger-hover: #7D0D02;
 
-    --color-background: #f5f5f5;
-    --color-card: #ffceb4;
-    --color-surface: #ffffff;
-    --color-border: #d6d6d6;
+    /* Tema claro */
+    --color-background: #FFF8F3;
+    --color-card: #FFE8D8;
+    --color-surface: #FFFFFF;
+    --color-border: #E5CFC0;
+    --color-text: #222222;
+    --color-text-light: #FFFFFF;
+    --color-text-muted: #666666;
 
-    --color-text: #333333;
-    --color-text-light: #ffffff;
-    --color-text-muted: #555555;
-
-    --shadow: 0 0 0 1px rgba(0,0,0,.08), 0 15px 35px rgba(0,0,0,.25);
-
+    --shadow: 0 0 0 1px rgba(0,0,0,.08), 0 10px 25px rgba(0,0,0,.12);
     --radius: 12px;
     --transition: 0.4s ease;
 }
@@ -37,16 +41,16 @@ body{
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --color-background: #312c25;
-    --color-card: #4d3726;
-    --color-surface: #242424;
-    --color-border: #444444;
+    --color-background: #202020;
+    --color-card: #303030;
+    --color-surface: #292929;
+    --color-border: #505050;
 
-    --color-text: #eeeeee;
-    --color-text-light: #ffffff;
-    --color-text-muted: #bbbbbb;
+    --color-text: #F2F2F2;
+    --color-text-light: #FFFFFF;
+    --color-text-muted: #C0C0C0;
 
-    --shadow: 0 0 0 1px rgba(255,255,255,.04), 0 10px 25px rgba(0,0,0,.35);
+    --shadow: 0 0 0 1px rgba(255,255,255,.05), 0 10px 25px rgba(0,0,0,.25);
 }
 
 a{
@@ -77,6 +81,8 @@ input, select, textarea{
     border-radius: var(--radius);
     outline: none;
     font-size: 16px;
+    background: var(--color-surface);
+    color: var(--color-text);
 }
 
 input:focus,
@@ -112,7 +118,7 @@ header{
 
 .logo h1{
     font-size:28px;
-    color:white;
+    color: var(--color-text-light);
 }
 
 nav ul{
@@ -127,13 +133,13 @@ nav{
 }
 
 nav a{ 
-    color:white;
+    color: var(--color-text-light);
     font-weight:bold;
     transition: var(--transition);
 }
 
 nav a:hover{
-    color:#ffe0b2;
+    color: var(--color-accent);
 }
 
 /* MAIN */
@@ -177,7 +183,7 @@ aside h2{
 
 .lista-categorias li:hover{
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
 }
 
 /* PRODUCTOS */
@@ -231,7 +237,7 @@ aside h2{
 .descripcion{
     min-height:60px;
     margin-bottom:15px;
-    color:#555;
+    color: var(--color-text-muted);
     line-height:1.5;
 }
 
@@ -246,7 +252,7 @@ aside h2{
     width:100%;
     padding:12px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     border:none;
     border-radius:var(--radius);
     transition:var(--transition);
@@ -269,7 +275,7 @@ aside h2{
 
 #formBusqueda button{
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     padding:0 25px;
 }
 
@@ -321,7 +327,7 @@ aside h2{
 
     background:var(--color-primary);
 
-    color:white;
+    color: var(--color-text-light);
 
     font-size:20px;
 }
@@ -333,7 +339,7 @@ aside h2{
 
 .btn-eliminar{
     background:var(--color-danger);
-    color:white;
+    color: var(--color-text-light);
     padding:10px 18px;
 }
 
@@ -343,7 +349,7 @@ aside h2{
 
 .resumen-carrito{
     margin-top:40px;
-    background:white;
+    background: var(--color-surface);
     border-radius:var(--radius);
     padding:25px;
     box-shadow:var(--shadow);
@@ -365,7 +371,7 @@ aside h2{
 
 #btn-vaciar{
     background:var(--color-danger);
-    color:white;
+    color: var(--color-text-light);
 }
 
 #btn-vaciar:hover{
@@ -374,7 +380,7 @@ aside h2{
 
 #btn-finalizar{
     background:var(--color-success);
-    color:white;
+    color: var(--color-text-light);
 }
 
 #btn-finalizar:hover{
@@ -385,7 +391,7 @@ aside h2{
     margin-top:20px;
     padding:12px 25px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     border-radius:var(--radius);
     transition:var(--transition);
 }
@@ -407,7 +413,7 @@ aside h2{
 }
 
 .checkout-card{
-    background:white;
+    background: var(--color-surface);
     padding:25px;
     border-radius:var(--radius);
     box-shadow:var(--shadow);
@@ -430,7 +436,7 @@ aside h2{
 
 #btnConfirmar{
     background:var(--color-success);
-    color:white;
+    color: var(--color-text-light);
     padding:15px;
     font-size:17px;
 }
@@ -443,7 +449,7 @@ aside h2{
     display:block;
     text-align:center;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     padding:15px;
     border-radius:var(--radius);
 }
@@ -487,7 +493,7 @@ aside h2{
 
 .pedido{
     width:100%;
-    background:white;
+    background: var(--color-surface);
     padding:25px;
     border-radius:var(--radius);
     box-shadow:var(--shadow);
@@ -505,7 +511,7 @@ aside h2{
 
 .pedido p{
     margin-bottom:10px;
-    color:#555;
+    color: var(--color-text-muted);
     font-size:16px;
     line-height:1.6;
 }
@@ -521,7 +527,7 @@ aside h2{
     padding:12px 15px;
     background:var(--color-background);
     border-radius:var(--radius);
-    color:#444;
+    color: var(--color-text-muted);
 }
 
 .btn-volver{
@@ -529,7 +535,7 @@ aside h2{
     margin-top:30px;
     padding:14px 28px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     border-radius:var(--radius);
     transition:var(--transition);
 }
@@ -551,10 +557,9 @@ aside h2{
 .login-body{
     background:linear-gradient(
     135deg,
-    #d84315 0%,
+    var(--color-primary-dark) 0%,
     var(--color-primary) 45%,
-    #ff8a3d
-    );
+    var(--color-accent));
     min-height:100vh;
 }
 
@@ -572,7 +577,7 @@ aside h2{
 #form-login{
     width:100%;
     max-width:420px;
-    background:white;
+    background: var(--color-surface);
     padding:40px;
     border-radius:var(--radius);
     box-shadow:var(--shadow);
@@ -590,7 +595,7 @@ aside h2{
 
 #form-login h2{
     text-align:center;
-    color:#666;
+    color: var(--color-text-muted);
     font-size:20px;
     font-weight:normal;
     margin-bottom:20px;
@@ -605,7 +610,7 @@ aside h2{
 #form-login button{
     padding:15px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     font-size:16px;
 }
 
@@ -615,7 +620,7 @@ aside h2{
 
 #form-login p{
     text-align:center;
-    color:#555;
+    color: var(--color-text-muted);
 }
 
 #form-login a{
@@ -633,9 +638,9 @@ aside h2{
     min-height:100vh;
     background:linear-gradient(
         135deg,
-        #d84315 0%,
+        var(--color-primary-dark) 0%,
         var(--color-primary) 45%,
-        #ff8a3d 100%
+        var(--color-accent)100%
     );
 }
 
@@ -653,7 +658,7 @@ aside h2{
 #form-registro{
     width:100%;
     max-width:500px;
-    background:white;
+    background: var(--color-surface);
     padding:40px;
     border-radius:var(--radius);
     box-shadow:0 15px 35px rgba(0,0,0,.25);
@@ -671,7 +676,7 @@ aside h2{
 
 #form-registro h2{
     text-align:center;
-    color:#666;
+    color: var(--color-text-muted);
     font-size:20px;
     font-weight:normal;
     margin-bottom:20px;
@@ -686,7 +691,7 @@ aside h2{
 #form-registro button{
     padding:15px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     font-size:16px;
 }
 
@@ -696,7 +701,7 @@ aside h2{
 
 #form-registro p{
     text-align:center;
-    color:#555;
+    color: var(--color-text-muted);
 }
 
 #form-registro a{
@@ -755,7 +760,7 @@ aside h2{
 .admin-card:hover {
     transform: translateY(-6px);
     background: var(--color-primary);
-    color: white;
+    color: var(--color-text-light);
 }
 
 .admin-card h3 {
@@ -776,8 +781,8 @@ aside h2{
     margin-top: 30px;
     padding: 12px 20px;
     background: var(--color-background);
-    color:black;
-    border: 1px solid gray;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius);
     transition: var(--transition);
 }
@@ -795,18 +800,18 @@ aside h2{
 }
 
 .admin-toolbar a{
-    color:white;
+    color: var(--color-text-light);
     font-weight:bold;
     transition:var(--transition);
 }
 
 .admin-toolbar a:hover{
-    color:#ffe0b2;
+    color: var(--color-accent);
 }
 
 .pedido-admin{
     width:100%;
-    background:white;
+    background: var(--color-surface);
     padding:25px;
     border-radius:var(--radius);
     box-shadow:var(--shadow);
@@ -822,7 +827,7 @@ aside h2{
 }
 
 .pedido-admin p{
-    color:#555;
+    color: var(--color-text-muted);
     font-size:16px;
     line-height:1.5;
 }
@@ -842,7 +847,7 @@ aside h2{
     padding:12px 24px;
 
     background:var(--color-success);
-    color:white;
+    color: var(--color-text-light);
 
     font-size:16px;
 }
@@ -866,7 +871,7 @@ aside h2{
 }
 
 .producto-admin{
-    background:white;
+    background: var(--color-surface);
     border-radius:var(--radius);
     box-shadow:var(--shadow);
     padding:25px;
@@ -883,7 +888,7 @@ aside h2{
 }
 
 .producto-admin p{
-    color:#555;
+    color: var(--color-text-muted);
     font-size:16px;
     min-width:140px;
 }
@@ -891,7 +896,7 @@ aside h2{
 .btn-editar{
     padding:12px 22px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
 }
 
 .btn-editar:hover{
@@ -907,7 +912,7 @@ aside h2{
     margin:30px auto;
     padding:15px 30px;
     background:var(--color-success);
-    color:white;
+    color: var(--color-text-light);
     font-size:16px;
 }
 
@@ -918,7 +923,7 @@ aside h2{
 #formProducto{
     max-width:700px;
     margin:35px auto;
-    background:white;
+    background: var(--color-surface);
     padding:30px;
     border-radius:var(--radius);
     box-shadow:var(--shadow);
@@ -941,7 +946,7 @@ aside h2{
 #formProducto button[type="submit"]{
     padding:15px;
     background:var(--color-success);
-    color:white;
+    color: var(--color-text-light);
     font-size:16px;
 }
 
@@ -955,7 +960,7 @@ main>a{
     margin:30px auto;
     padding:14px 28px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
     border-radius:var(--radius);
     transition:var(--transition);
 }
@@ -979,7 +984,7 @@ main>a:hover{
 }
 
 .categoria-admin{
-    background:white;
+    background: var(--color-surface);
     border-radius:var(--radius);
     box-shadow:var(--shadow);
     padding:25px;
@@ -997,7 +1002,7 @@ main>a:hover{
 
 .categoria-admin p{
     flex:1;
-    color:#555;
+    color: var(--color-text-muted);
     font-size:16px;
     line-height:1.6;
 }
@@ -1005,7 +1010,7 @@ main>a:hover{
 .categoria-admin .btn-editar{
     padding:12px 22px;
     background:var(--color-primary);
-    color:white;
+    color: var(--color-text-light);
 }
 
 .categoria-admin .btn-editar:hover{
@@ -1019,7 +1024,7 @@ main>a:hover{
 #formCategoria{
     max-width:700px;
     margin:35px auto;
-    background:white;
+    background: var(--color-surface);
     padding:30px;
     border-radius:var(--radius);
     box-shadow:var(--shadow);
@@ -1042,7 +1047,7 @@ main>a:hover{
 #formCategoria button[type="submit"]{
     padding:15px;
     background:var(--color-success);
-    color:white;
+    color: var(--color-text-light);
     font-size:16px;
 }
 
