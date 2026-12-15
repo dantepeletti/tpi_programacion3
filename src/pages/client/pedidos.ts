@@ -1,9 +1,11 @@
 import { obtenerPedidos } from "../../services/pedidoService.js";
 import { obtenerDatos } from "../../utils/localStorage.js";
 import { inicializarTema } from "../../utils/tema.js";
+import { renderFooter } from "../../components/footerComponent.js";
 
 import type { IUser } from "../../types/IUser.js";
 
+renderFooter()
 inicializarTema();
 
 const contenedor =

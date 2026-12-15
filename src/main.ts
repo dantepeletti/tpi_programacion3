@@ -6,6 +6,7 @@ import { renderCategorias } from "./components/categoriaComponent.js";
 import { renderProductos } from "./components/productoComponent.js";
 
 import { inicializarTema } from "./utils/tema.js";
+import { renderFooter } from "./components/footerComponent.js";
 
 import {
     getUsuarioLogueado,
@@ -84,6 +85,7 @@ async function actualizarProductos(): Promise<void> {
 
 async function iniciarAplicacion() {
 
+    renderFooter();
     inicializarTema();
 
     await inicializarUsuarios();
