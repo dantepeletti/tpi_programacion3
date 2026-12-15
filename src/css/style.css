@@ -557,9 +557,10 @@ aside h2{
 .login-body{
     background:linear-gradient(
     135deg,
-    var(--color-primary-dark) 0%,
+    #d84315 0%,
     var(--color-primary) 45%,
-    var(--color-accent));
+    #ff8a3d
+    );
     min-height:100vh;
 }
 
@@ -577,7 +578,7 @@ aside h2{
 #form-login{
     width:100%;
     max-width:420px;
-    background: var(--color-surface);
+    background:white;
     padding:40px;
     border-radius:var(--radius);
     box-shadow:var(--shadow);
@@ -595,7 +596,7 @@ aside h2{
 
 #form-login h2{
     text-align:center;
-    color: var(--color-text-muted);
+    color:#666;
     font-size:20px;
     font-weight:normal;
     margin-bottom:20px;
@@ -610,7 +611,7 @@ aside h2{
 #form-login button{
     padding:15px;
     background:var(--color-primary);
-    color: var(--color-text-light);
+    color:white;
     font-size:16px;
 }
 
@@ -620,7 +621,7 @@ aside h2{
 
 #form-login p{
     text-align:center;
-    color: var(--color-text-muted);
+    color:#555;
 }
 
 #form-login a{
@@ -638,9 +639,9 @@ aside h2{
     min-height:100vh;
     background:linear-gradient(
         135deg,
-        var(--color-primary-dark) 0%,
+        #d84315 0%,
         var(--color-primary) 45%,
-        var(--color-accent)100%
+        #ff8a3d 100%
     );
 }
 
@@ -658,7 +659,7 @@ aside h2{
 #form-registro{
     width:100%;
     max-width:500px;
-    background: var(--color-surface);
+    background:white;
     padding:40px;
     border-radius:var(--radius);
     box-shadow:0 15px 35px rgba(0,0,0,.25);
@@ -676,7 +677,7 @@ aside h2{
 
 #form-registro h2{
     text-align:center;
-    color: var(--color-text-muted);
+    color:#666;
     font-size:20px;
     font-weight:normal;
     margin-bottom:20px;
@@ -691,7 +692,7 @@ aside h2{
 #form-registro button{
     padding:15px;
     background:var(--color-primary);
-    color: var(--color-text-light);
+    color:white;
     font-size:16px;
 }
 
@@ -701,7 +702,7 @@ aside h2{
 
 #form-registro p{
     text-align:center;
-    color: var(--color-text-muted);
+    color:#555;
 }
 
 #form-registro a{
@@ -1082,9 +1083,7 @@ main > hr{
 [data-theme="dark"] .producto-admin,
 [data-theme="dark"] #formProducto,
 [data-theme="dark"] .categoria-admin,
-[data-theme="dark"] #formCategoria,
-[data-theme="dark"] #form-login,
-[data-theme="dark"] #form-registro {
+[data-theme="dark"] #formCategoria {
     background: var(--color-surface);
     color: var(--color-text);
 }
@@ -1095,11 +1094,7 @@ main > hr{
 [data-theme="dark"] .pedido p,
 [data-theme="dark"] .pedido-admin p,
 [data-theme="dark"] .producto-admin p,
-[data-theme="dark"] .categoria-admin p,
-[data-theme="dark"] #form-login h2,
-[data-theme="dark"] #form-login p,
-[data-theme="dark"] #form-registro h2,
-[data-theme="dark"] #form-registro p {
+[data-theme="dark"] .categoria-admin p {
     color: var(--color-text-muted);
 }
 
