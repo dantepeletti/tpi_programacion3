@@ -100,6 +100,16 @@ async function iniciarAplicacion() {
 
                 categoriaSeleccionada = idCategoria;
 
+                // Limpiar la búsqueda anterior.
+                textoBusqueda = "";
+
+                const inputBusqueda =
+                    document.querySelector<HTMLInputElement>("#busqueda");
+
+                if (inputBusqueda) {
+                    inputBusqueda.value = "";
+                }
+
                 await actualizarProductos();
 
             }
