@@ -490,14 +490,15 @@ aside h2{
 
 /* PEDIDOS */
 
-#listaPedidos{
-    display:flex;
-    flex-direction:column;
-    gap:25px;
-    max-width:900px;
-    margin:0 auto;
-}
+#listaPedidos {
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto;
 
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
 .pedido{
     width:100%;
     background: var(--color-surface);
@@ -551,12 +552,17 @@ aside h2{
     background:var(--color-primary-hover);
 }
 
-.pedidos-main{
-    display:flex;
-    margin-top:30px;
-    flex-direction:column;
-    align-items:center;
-    gap:30px;
+.pedido-admin {
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 /* LOGIN */
@@ -799,69 +805,122 @@ aside h2{
     background: var(--color-primary);
 }
 
-/* ADMIN PEDIDOS */
+.pedido-admin {
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
 
-.admin-toolbar{
-    display:flex;
-    align-items:center;
-    gap:25px;
-}
-
-.admin-toolbar a{
-    color: var(--color-text-light);
-    font-weight:bold;
-    transition:var(--transition);
-}
-
-.admin-toolbar a:hover{
-    color: var(--color-accent);
-}
-
-.pedido-admin{
-    width:100%;
     background: var(--color-surface);
-    padding:25px;
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 
-    display:flex;
-    flex-direction:column;
-    gap:15px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.pedido-admin h3{
-    color:var(--color-primary);
-    font-size:24px;
+.pedido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.pedido-admin p{
+.pedido-admin h3 {
+    color: var(--color-primary);
+    font-size: 22px;
+}
+
+.pedido-total {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.pedido-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pedido-admin p {
     color: var(--color-text-muted);
-    font-size:16px;
-    line-height:1.5;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.pedido-admin label{
-    margin-top:10px;
-    font-weight:bold;
-    color:var(--color-text);
+.pedido-detalles {
+    padding: 15px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
 }
 
-.estado-pedido{
-    max-width:250px;
+.pedido-detalles h4 {
+    margin-bottom: 12px;
+    color: var(--color-text);
 }
 
-.btn-guardar-estado{
-    width:fit-content;
-    padding:12px 24px;
+.producto-pedido {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 14px;
+}
 
-    background:var(--color-success);
+.producto-pedido:last-child {
+    border-bottom: none;
+}
+
+.producto-pedido strong {
+    margin-left: 5px;
+}
+
+.pedido-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pedido-admin label {
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.pedido-admin .estado-pedido {
+    max-width: 100%;
+}
+
+.pedido-admin .btn-guardar-estado {
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--color-success);
     color: var(--color-text-light);
-
-    font-size:16px;
+    font-size: 15px;
 }
 
-.btn-guardar-estado:hover{
-    background:var(--color-success-hover);
+.pedido-admin .btn-guardar-estado:hover {
+    background: var(--color-success-hover);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    #listaPedidos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    #listaPedidos {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ADMIN PRODUCTOS */
