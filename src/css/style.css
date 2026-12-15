@@ -552,19 +552,6 @@ aside h2{
     background:var(--color-primary-hover);
 }
 
-.pedido-admin {
-    width: 100%;
-    min-width: 0;
-    padding: 25px;
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
 /* LOGIN */
 
 .login-body{
@@ -809,12 +796,10 @@ aside h2{
     width: 100%;
     min-width: 0;
     padding: 25px;
-
-    background: var(--color-surface);
+    background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -1145,7 +1130,7 @@ main > hr{
 [data-theme="dark"] .resumen-carrito,
 [data-theme="dark"] .checkout-card,
 [data-theme="dark"] .pedido,
-[data-theme="dark"] .pedido-admin,
+
 [data-theme="dark"] .producto-admin,
 [data-theme="dark"] #formProducto,
 [data-theme="dark"] .categoria-admin,
