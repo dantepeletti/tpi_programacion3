@@ -21,31 +21,35 @@
     </header>
 
     <main class="checkout-main">
-
         <section class="checkout-card">
-
             <h2>Resumen del pedido</h2>
-
             <div id="detallePedido"></div>
-
         </section>
 
         <section class="checkout-card">
+            <h2>Datos de contacto</h2>
 
+            <label for="telefonoContacto">
+                Teléfono de contacto
+            </label>
+
+            <input
+                type="tel"
+                id="telefonoContacto"
+                placeholder="Ej: 11 1234 5678"
+                required
+                autocomplete="tel"
+            >
+        </section>
+
+        <section class="checkout-card">
             <h2>Forma de pago</h2>
 
-            <select id="formaPago">
-                <option value="EFECTIVO">
-                    Efectivo
-                </option>
-                <option value="TARJETA">
-                    Tarjeta
-                </option>
-                <option value="TRANSFERENCIA">
-                    Transferencia
-                </option>
+            <select id="formaPago" required>
+                <option value="EFECTIVO">Efectivo</option>
+                <option value="TARJETA">Tarjeta</option>
+                <option value="TRANSFERENCIA">Transferencia</option>
             </select>
-
         </section>
         <section class="checkout-card checkout-acciones">
             <button id="btnConfirmar">

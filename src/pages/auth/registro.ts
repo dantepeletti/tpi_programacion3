@@ -10,27 +10,32 @@ formulario?.addEventListener("submit", (event) => {
 
     const datos = new FormData(formulario);
 
-    const mail =
-        datos.get("email") as string;
+    const mail = (datos.get("email") as string).trim();
+    const celular = (datos.get("celular") as string).trim();
 
-    if (existeMail(mail)) {
+    // Validar celular
+    const celularLimpio = celular.replace(/[\s()+.-]/g, "");
 
-        alert("Ese email ya está registrado.");
-
+    if (!/^\d{8,15}$/.test(celularLimpio)) {
+        alert("Ingrese un celular válido (entre 8 y 15 dígitos).");
+        formulario.querySelector<HTMLInputElement>("#celular")?.focus();
         return;
+    }
 
+    // Validar email duplicado
+    if (existeMail(mail)) {
+        alert("Ese email ya está registrado.");
+        return;
     }
 
     const usuario: IUser = {
-
         id: Date.now(),
-        nombre: datos.get("nombre") as string,
-        apellido: datos.get("apellido") as string,
-        celular: datos.get("celular") as string,
+        nombre: (datos.get("nombre") as string).trim(),
+        apellido: (datos.get("apellido") as string).trim(),
+        celular,
         mail,
         password: datos.get("password") as string,
         rol: "USUARIO"
-
     };
 
     registrarUsuario(usuario);

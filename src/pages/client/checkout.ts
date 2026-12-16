@@ -1,6 +1,5 @@
 import {
     obtenerCarrito,
-    obtenerTotalCarrito,
     vaciarCarrito
 } from "../../services/carritoService.js";
 
@@ -23,38 +22,59 @@ import type { IPedido } from "../../types/IPedido.js";
 import type { IUser } from "../../types/IUser.js";
 import type { FormaPago } from "../../types/FormaPago.js";
 
+const COSTO_ENVIO = 4000;
+
 inicializarTema();
 
 const contenedor =
     document.querySelector<HTMLDivElement>("#detallePedido");
 
+const inputTelefono =
+    document.querySelector<HTMLInputElement>("#telefonoContacto");
+
 const carrito = obtenerCarrito();
 
+const usuario =
+    obtenerDatos<IUser>("userData");
+
+// Completar teléfono con el registrado en la cuenta.
+if (inputTelefono && usuario?.celular) {
+    inputTelefono.value = usuario.celular;
+}
+
+// Mostrar resumen del pedido.
 if (contenedor) {
 
-
-    let total = 0;
+    const subtotal = carrito.reduce(
+        (total, item) =>
+            total + item.producto.precio * item.cantidad,
+        0
+    );
 
     carrito.forEach(item => {
 
-        const subtotal =
+        const subtotalItem =
             item.producto.precio * item.cantidad;
-
-        total += subtotal;
 
         contenedor.innerHTML += `
             <article class="detalle-item">
                 <h3>${item.producto.nombre}</h3>
                 <p>Cantidad: ${item.cantidad}</p>
                 <p>Precio unitario: $${item.producto.precio}</p>
-                <p>Subtotal: $${subtotal}</p>
+                <p>Subtotal: $${subtotalItem}</p>
             </article>
         `;
 
     });
 
-    contenedor.innerHTML += `<hr><h2>Total: $${total}</h2>`;
-
+    contenedor.innerHTML += `
+        <hr>
+        <div class="checkout-totales">
+            <p>Subtotal de productos: $${subtotal}</p>
+            <p>Costo de envío: $${COSTO_ENVIO}</p>
+            <h2>Total: $${subtotal + COSTO_ENVIO}</h2>
+        </div>
+    `;
 }
 
 const botonConfirmar =
@@ -73,7 +93,6 @@ botonConfirmar?.addEventListener("click", async () => {
             "/src/pages/auth/login.html";
 
         return;
-
     }
 
     if (carrito.length === 0) {
@@ -81,7 +100,19 @@ botonConfirmar?.addEventListener("click", async () => {
         alert("El carrito está vacío.");
 
         return;
+    }
 
+    const telefonoContacto = inputTelefono?.value.trim() ?? "";
+
+    const telefonoLimpio = telefonoContacto.replace(/[\s()+.-]/g, "");
+
+    if (!/^\d{8,15}$/.test(telefonoLimpio)) {
+
+        alert("Ingrese un teléfono válido (entre 8 y 15 dígitos).");
+
+        inputTelefono?.focus();
+
+        return;
     }
 
     const selectFormaPago =
@@ -92,7 +123,6 @@ botonConfirmar?.addEventListener("click", async () => {
         alert("Seleccione una forma de pago.");
 
         return;
-
     }
 
     const formaPago: FormaPago =
@@ -103,7 +133,7 @@ botonConfirmar?.addEventListener("click", async () => {
         const productos =
             await obtenerProductosAdmin();
 
-        // Verificar disponibilidad de todos los productos.
+        // Verificar disponibilidad y stock.
         for (const item of carrito) {
 
             const productoActual =
@@ -118,7 +148,6 @@ botonConfirmar?.addEventListener("click", async () => {
                 );
 
                 return;
-
             }
 
             if (
@@ -131,12 +160,19 @@ botonConfirmar?.addEventListener("click", async () => {
                 );
 
                 return;
-
             }
-
         }
 
-        // Descontar el stock de los productos.
+        // Calcular importes antes de confirmar.
+        const subtotal = carrito.reduce(
+            (total, item) =>
+                total + item.producto.precio * item.cantidad,
+            0
+        );
+
+        const total = subtotal + COSTO_ENVIO;
+
+        // Descontar stock.
         for (const item of carrito) {
 
             const productoActual =
@@ -145,14 +181,10 @@ botonConfirmar?.addEventListener("click", async () => {
                 );
 
             if (productoActual) {
-
                 productoActual.stock -= item.cantidad;
-
             }
-
         }
 
-        // Guardar los productos actualizados.
         guardarProductos(productos);
 
         const pedido: IPedido = {
@@ -163,7 +195,11 @@ botonConfirmar?.addEventListener("click", async () => {
 
             estado: "PENDIENTE",
 
-            total: obtenerTotalCarrito(),
+            total,
+
+            costoEnvio: COSTO_ENVIO,
+
+            telefonoContacto,
 
             formaPago,
 
@@ -188,7 +224,6 @@ botonConfirmar?.addEventListener("click", async () => {
                 rol: usuario.rol
 
             }
-
         };
 
         guardarPedido(pedido);
@@ -210,7 +245,5 @@ botonConfirmar?.addEventListener("click", async () => {
         alert(
             "Ocurrió un error al procesar el pedido."
         );
-
     }
-
 });
