@@ -56,10 +56,19 @@ function configurarNavegacion(): void {
 
 }
 
+
 async function actualizarProductos(): Promise<void> {
 
     let productos: IProducto[] = await getProductos();
 
+    // Excluir productos no disponibles o eliminados.
+    productos = productos.filter(
+        producto =>
+            producto.disponible &&
+            producto.eliminado !== true
+    );
+
+    // Filtrar por categoría.
     if (categoriaSeleccionada !== null) {
 
         productos = productos.filter(
@@ -68,6 +77,7 @@ async function actualizarProductos(): Promise<void> {
 
     }
 
+    // Filtrar por búsqueda.
     if (textoBusqueda !== "") {
 
         productos = productos.filter(
@@ -76,6 +86,35 @@ async function actualizarProductos(): Promise<void> {
                     .toLowerCase()
                     .includes(textoBusqueda.toLowerCase())
         );
+
+    }
+
+    // Ordenar productos.
+    const orden = document.querySelector<HTMLSelectElement>(
+        "#ordenProductos"
+    )?.value ?? "DEFAULT";
+
+    switch (orden) {
+
+        case "NOMBRE_ASC":
+            productos.sort((a, b) =>
+                a.nombre.localeCompare(b.nombre, "es")
+            );
+            break;
+
+        case "NOMBRE_DESC":
+            productos.sort((a, b) =>
+                b.nombre.localeCompare(a.nombre, "es")
+            );
+            break;
+
+        case "PRECIO_ASC":
+            productos.sort((a, b) => a.precio - b.precio);
+            break;
+
+        case "PRECIO_DESC":
+            productos.sort((a, b) => b.precio - a.precio);
+            break;
 
     }
 
@@ -134,6 +173,11 @@ async function iniciarAplicacion() {
             await actualizarProductos();
 
         });
+
+        const selectOrden =
+            document.querySelector<HTMLSelectElement>("#ordenProductos");
+
+        selectOrden?.addEventListener("change", actualizarProductos);
 
     } catch (error) {
 

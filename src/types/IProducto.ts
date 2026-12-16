@@ -8,5 +8,6 @@ export interface IProducto {
     stock: number;
     imagen: string;
     disponible: boolean;
+    eliminado?: boolean;
     categoria: ICategoria;
 }
