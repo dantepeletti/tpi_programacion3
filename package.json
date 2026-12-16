@@ -19,6 +19,7 @@
     "vite": "^8.1.0"
   },
   "dependencies": {
-    "bootstrap": "^5.3.9"
+    "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.3"
   }
 }

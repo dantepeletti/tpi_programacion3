@@ -847,6 +847,7 @@ aside h2{
 .admin-card {
     background: var(--color-card);
     padding: 25px;
+    border: var(--color-accent) 2px solid;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     transition: var(--transition);
@@ -1270,6 +1271,120 @@ main > hr{
     background: var(--color-card);
 }
 
+
+/* ==========================
+   ESTADÍSTICAS ADMIN
+========================== */
+
+.estadisticas-section {
+    width: 100%;
+    margin: 35px 0 25px;
+}
+
+.estadisticas-section > .admin-title {
+    margin-bottom: 20px;
+}
+
+/* TARJETAS */
+
+.estadisticas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.estadistica-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    min-width: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: var(--color-text);
+}
+
+.estadistica-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.10);
+}
+
+.estadistica-card h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--color-text);
+}
+
+.estadistica-card p {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+    color: #ff761a;
+}
+
+/* GRÁFICOS */
+
+.estadisticas-graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.grafico-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+    height: 320px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    color: var(--color-text);
+}
+
+.grafico-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 15px;
+    color: var(--color-text);
+}
+
+.grafico-card canvas {
+    max-width: 100%;
+    max-height: 250px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .estadisticas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estadisticas-graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .estadisticas-grid {
+        gap: 10px;
+    }
+
+    .estadistica-card {
+        padding: 14px;
+    }
+
+    .estadistica-card p {
+        font-size: 1.5rem;
+    }
+
+    .grafico-card {
+        height: 290px;
+        padding: 15px;
+    }
+}
 
 /* FOOTER */
 

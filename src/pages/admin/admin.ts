@@ -3,6 +3,7 @@ import type { IUser } from "../../types/IUser.js";
 import { getPedidos } from "../../services/pedidoService.js";
 import { renderPedidosAdmin } from "../../components/pedidoAdminComponent.js";
 import { inicializarTema } from "../../utils/tema.js";
+import { inicializarEstadisticas } from "./estadisticas.js";
 
 const usuario =
     obtenerDatos<IUser>("userData");
@@ -32,6 +33,8 @@ async function iniciar(): Promise<void> {
         await getPedidos();
 
     renderPedidosAdmin(pedidos);
+
+    await inicializarEstadisticas(pedidos);
 
 }
 
