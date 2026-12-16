@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto - Food Store</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="/public/img/pizza.png" alt="Logo Food Store">
+            <h1><span class="food">Food</span> <span class="store">Store</span></h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="/index.html">Inicio</a></li>
+
+                <li id="nav-carrito" hidden>
+                    <a href="/src/pages/client/carrito.html">Carrito</a>
+                </li>
+
+                <li id="nav-pedidos" hidden>
+                    <a href="/src/pages/client/pedidos.html">Mis pedidos</a>
+                </li>
+
+                <li id="nav-admin" hidden>
+                    <a href="/src/pages/admin/admin.html">Administración</a>
+                </li>
+
+                <li id="nav-login">
+                    <a href="/src/pages/auth/login.html">Login</a>
+                </li>
+
+                <li id="nav-registro">
+                    <a href="/src/pages/auth/registro.html">Registrarse</a>
+                </li>
+
+                <li id="nav-logout" hidden>
+                    <a href="#" id="btn-logout">Cerrar sesión</a>
+                </li>
+
+                <li>
+                    <button
+                        type="button"
+                        id="btn-tema"
+                        aria-label="Activar modo oscuro"
+                        title="Cambiar tema"
+                    >
+                        🌙 Modo oscuro
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="detalle-main">
+        <a href="/index.html" class="detalle-volver">
+            ← Volver al catálogo
+        </a>
+
+        <section id="detalleProducto">
+            <p>Cargando producto...</p>
+        </section>
+    </main>
+
+    <script type="module" src="./detalle.ts"></script>
+
+</body>
+</html>

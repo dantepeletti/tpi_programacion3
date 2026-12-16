@@ -19,7 +19,15 @@ export function obtenerCarrito(): ICarritoItem[] {
     return obtenerDatos<ICarritoItem[]>(obtenerClaveCarrito()) ?? [];
 }
 
-export async function agregarProductoAlCarrito(producto: IProducto): Promise<string | null> {
+export async function agregarProductoAlCarrito(
+    producto: IProducto,
+    cantidad: number = 1
+): Promise<string | null> {
+
+    if (!Number.isInteger(cantidad) || cantidad <= 0) {
+        return "La cantidad seleccionada no es válida.";
+    }
+
     const productos = await obtenerProductosAdmin();
     const productoActual = productos.find(p => p.id === producto.id);
 
@@ -33,20 +41,29 @@ export async function agregarProductoAlCarrito(producto: IProducto): Promise<str
 
     const clave = obtenerClaveCarrito();
     const carrito = obtenerDatos<ICarritoItem[]>(clave) ?? [];
-    const itemExistente = carrito.find(item => item.producto.id === producto.id);
+
+    const itemExistente = carrito.find(
+        item => item.producto.id === producto.id
+    );
+
+    const cantidadActual = itemExistente?.cantidad ?? 0;
+
+    if (cantidadActual + cantidad > productoActual.stock) {
+        return `Stock máximo disponible: ${productoActual.stock}.`;
+    }
 
     if (itemExistente) {
-        if (itemExistente.cantidad >= productoActual.stock) {
-            return `Stock máximo disponible: ${productoActual.stock}.`;
-        }
-
-        itemExistente.cantidad++;
+        itemExistente.cantidad += cantidad;
         itemExistente.producto = productoActual;
     } else {
-        carrito.push({ producto: productoActual, cantidad: 1 });
+        carrito.push({
+            producto: productoActual,
+            cantidad
+        });
     }
 
     guardarDatos(clave, carrito);
+
     return null;
 }
 

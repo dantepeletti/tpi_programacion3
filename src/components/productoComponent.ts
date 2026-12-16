@@ -28,7 +28,12 @@ export function renderProductos(productos: IProducto[]): void {
             !producto.disponible || producto.stock <= 0;
 
         listaProductos.innerHTML += `
-            <article class="producto">
+            <article class="producto"
+                data-id="${producto.id}"
+                role="link"
+                tabindex="0"
+                aria-label="Ver detalle de ${producto.nombre}"
+            >
 
                 <img
                     src="${producto.imagen}"
@@ -60,20 +65,48 @@ export function renderProductos(productos: IProducto[]): void {
 
     });
 
+    const tarjetas =
+        listaProductos.querySelectorAll<HTMLElement>(".producto");
+
+    tarjetas.forEach(tarjeta => {
+
+        const navegarDetalle = () => {
+            const id = tarjeta.dataset.id;
+            window.location.href = `/src/pages/producto/detalle.html?id=${id}`;
+        };
+
+        tarjeta.addEventListener("click", evento => {
+
+            const objetivo = evento.target as HTMLElement;
+
+            if (objetivo.closest(".btn-agregar")) return;
+
+            navegarDetalle();
+
+        });
+
+        tarjeta.addEventListener("keydown", evento => {
+
+            if (evento.key === "Enter") {
+                navegarDetalle();
+            }
+
+        });
+
+    });
+
     const botones =
-        document.querySelectorAll<HTMLButtonElement>(".btn-agregar");
+        listaProductos.querySelectorAll<HTMLButtonElement>(".btn-agregar");
 
     botones.forEach(boton => {
 
-        boton.addEventListener("click", async () => {
+        boton.addEventListener("click", async evento => {
 
-            const id = Number(
-                boton.getAttribute("data-id")
-            );
+            evento.stopPropagation();
 
-            const producto = productos.find(
-                p => p.id === id
-            );
+            const id = Number(boton.dataset.id);
+
+            const producto = productos.find(p => p.id === id);
 
             if (!producto) return;
 
