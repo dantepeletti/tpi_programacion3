@@ -9,7 +9,7 @@ export function renderPedidosAdmin(pedidos: IPedido[]): void {
     contenedor.innerHTML = "";
 
     if (pedidos.length === 0) {
-        contenedor.innerHTML = "<p>No hay pedidos registrados.</p>";
+        contenedor.innerHTML = "<p>No hay pedidos que coincidan con los filtros seleccionados.</p>";
         return;
     }
 

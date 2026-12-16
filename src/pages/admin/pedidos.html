@@ -31,9 +31,27 @@
     </header>
     <main class="pedidos-main">
 
-        <section id="listaPedidos">
+        <section class="pedidos-controles">
+            <div>
+                <label for="filtroEstado">Filtrar por estado</label>
+                <select id="filtroEstado">
+                    <option value="TODOS">Todos los pedidos</option>
+                    <option value="PENDIENTE">Pendientes</option>
+                    <option value="EN_PREPARACION">En preparación</option>
+                    <option value="ENTREGADO">Entregados</option>
+                </select>
+            </div>
 
+            <div>
+                <label for="ordenFecha">Ordenar por fecha</label>
+                <select id="ordenFecha">
+                    <option value="RECIENTES">Más recientes primero</option>
+                    <option value="ANTIGUOS">Más antiguos primero</option>
+                </select>
+            </div>
         </section>
+
+        <section id="listaPedidos"></section>
 
     </main>
 

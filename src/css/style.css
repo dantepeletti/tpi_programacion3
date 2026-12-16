@@ -713,6 +713,61 @@ aside h2{
     background:var(--color-primary-hover);
 }
 
+
+/* CONTROLES DE GESTIÓN DE PEDIDOS */
+
+.pedidos-controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 850px;
+    margin: 20px auto 25px;
+    padding: 14px 18px;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.pedidos-controles div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.pedidos-controles label {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pedidos-controles select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.pedidos-controles select:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .pedidos-controles {
+        flex-direction: column;
+        margin: 15px;
+    }
+
+    .pedidos-controles div {
+        width: 100%;
+    }
+}
+
 /* LOGIN */
 
 .login-body{
