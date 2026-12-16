@@ -1,77 +1,85 @@
 import {getPedidos, editarPedido} from "../../services/pedidoService.js";
 import {renderPedidosAdmin} from "../../components/pedidoAdminComponent.js";
 import { inicializarTema } from "../../utils/tema.js";
+import { protegerAdmin } from "../../utils/protegerAdmin.js";
 
-inicializarTema();
+async function iniciarPagina(): Promise<void> {
 
-async function actualizarVista(): Promise<void> {
+    if (!protegerAdmin()) return;
 
-    const pedidos =
-        await getPedidos();
+    inicializarTema();
 
-    renderPedidosAdmin(pedidos);
+    async function actualizarVista(): Promise<void> {
 
-    agregarEventos();
+        const pedidos =
+            await getPedidos();
 
-}
+        renderPedidosAdmin(pedidos);
 
-function agregarEventos(): void {
+        agregarEventos();
 
-    document
-        .querySelectorAll(".btn-guardar-estado")
-        .forEach(boton => {
+    }
 
-            boton.addEventListener("click", async () => {
+    function agregarEventos(): void {
 
-                const id =
-                    Number(
-                        boton.getAttribute("data-id")
+        document
+            .querySelectorAll(".btn-guardar-estado")
+            .forEach(boton => {
+
+                boton.addEventListener("click", async () => {
+
+                    const id =
+                        Number(
+                            boton.getAttribute("data-id")
+                        );
+
+                    const pedidos =
+                        await getPedidos();
+
+                    const pedido =
+                        pedidos.find(
+                            pedido =>
+                                pedido.id === id
+                        );
+
+                    if (!pedido) {
+
+                        return;
+
+                    }
+
+                    const select =
+                        document.querySelector<HTMLSelectElement>(
+                            `.estado-pedido[data-id="${id}"]`
+                        );
+
+                    if (!select) {
+
+                        return;
+
+                    }
+
+                    pedido.estado =
+                        select.value as
+                        | "PENDIENTE"
+                        | "EN_PREPARACION"
+                        | "ENTREGADO";
+
+                    editarPedido(pedido);
+
+                    alert(
+                        "Estado actualizado."
                     );
 
-                const pedidos =
-                    await getPedidos();
+                    actualizarVista();
 
-                const pedido =
-                    pedidos.find(
-                        pedido =>
-                            pedido.id === id
-                    );
-
-                if (!pedido) {
-
-                    return;
-
-                }
-
-                const select =
-                    document.querySelector<HTMLSelectElement>(
-                        `.estado-pedido[data-id="${id}"]`
-                    );
-
-                if (!select) {
-
-                    return;
-
-                }
-
-                pedido.estado =
-                    select.value as
-                    | "PENDIENTE"
-                    | "EN_PREPARACION"
-                    | "ENTREGADO";
-
-                editarPedido(pedido);
-
-                alert(
-                    "Estado actualizado."
-                );
-
-                actualizarVista();
+                });
 
             });
 
-        });
+    }
 
+    actualizarVista();
 }
 
-actualizarVista();
+iniciarPagina();

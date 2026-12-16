@@ -1,148 +1,155 @@
 import {obtenerCategoriasAdmin, agregarCategoria, editarCategoria, eliminarCategoria } from "../../services/categoriaService.js";
 import {renderCategoriasAdmin} from "../../components/categoriaAdminComponent.js";
 import { inicializarTema } from "../../utils/tema.js";
+import { protegerAdmin } from "../../utils/protegerAdmin.js";
 
 
-const formulario =
-    document.querySelector<HTMLFormElement>("#formCategoria");
+async function iniciarPagina(): Promise<void> {
 
-const inputId =
-    document.querySelector<HTMLInputElement>("#id");
+    if (!protegerAdmin()) return;
+    const formulario =
+        document.querySelector<HTMLFormElement>("#formCategoria");
 
-const inputNombre =
-    document.querySelector<HTMLInputElement>("#nombre");
+    const inputId =
+        document.querySelector<HTMLInputElement>("#id");
 
-inicializarTema();
+    const inputNombre =
+        document.querySelector<HTMLInputElement>("#nombre");
 
-const inputDescripcion =
-    document.querySelector<HTMLTextAreaElement>("#descripcion");
+    inicializarTema();
 
-async function actualizarVista(): Promise<void> {
+    const inputDescripcion =
+        document.querySelector<HTMLTextAreaElement>("#descripcion");
 
-    const categorias =
-        await obtenerCategoriasAdmin();
+    async function actualizarVista(): Promise<void> {
 
-    renderCategoriasAdmin(categorias);
+        const categorias =
+            await obtenerCategoriasAdmin();
 
-    agregarEventos();
+        renderCategoriasAdmin(categorias);
 
-}
+        agregarEventos();
 
-function agregarEventos(): void {
+    }
 
-    document
-        .querySelectorAll(".btn-eliminar")
-        .forEach(boton => {
+    function agregarEventos(): void {
 
-            boton.addEventListener("click", async () => {
+        document
+            .querySelectorAll(".btn-eliminar")
+            .forEach(boton => {
 
-                const id = Number(
-                    boton.getAttribute("data-id")
-                );
+                boton.addEventListener("click", async () => {
 
-                await eliminarCategoria(id);
-
-                actualizarVista();
-
-            });
-
-        });
-
-    document
-        .querySelectorAll(".btn-editar")
-        .forEach(boton => {
-
-            boton.addEventListener("click", async () => {
-
-                const id = Number(
-                    boton.getAttribute("data-id")
-                );
-
-                const categorias =
-                    await obtenerCategoriasAdmin();
-
-                const categoria =
-                    categorias.find(
-                        categoria => categoria.id === id
+                    const id = Number(
+                        boton.getAttribute("data-id")
                     );
 
-                if (!categoria) {
+                    await eliminarCategoria(id);
 
-                    return;
+                    actualizarVista();
 
-                }
-
-                inputId!.value =
-                    categoria.id.toString();
-
-                inputNombre!.value =
-                    categoria.nombre;
-
-                inputDescripcion!.value =
-                    categoria.descripcion;
-
-                formulario?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
                 });
 
             });
 
-        });
+        document
+            .querySelectorAll(".btn-editar")
+            .forEach(boton => {
 
-}
+                boton.addEventListener("click", async () => {
 
-formulario?.addEventListener("submit", async (event) => {
+                    const id = Number(
+                        boton.getAttribute("data-id")
+                    );
 
-    event.preventDefault();
+                    const categorias =
+                        await obtenerCategoriasAdmin();
 
-    const categorias =
-        await obtenerCategoriasAdmin();
+                    const categoria =
+                        categorias.find(
+                            categoria => categoria.id === id
+                        );
 
-    const id =
-        Number(inputId?.value);
+                    if (!categoria) {
 
-    const categoria = {
+                        return;
 
-        id:
-            id || (
-                categorias.length === 0
-                    ? 1
-                    : Math.max(
-                        ...categorias.map(
-                            categoria => categoria.id
-                        )
-                    ) + 1
-            ),
+                    }
 
-        nombre:
-            inputNombre!.value,
+                    inputId!.value =
+                        categoria.id.toString();
 
-        descripcion:
-            inputDescripcion!.value
+                    inputNombre!.value =
+                        categoria.nombre;
 
-    };
+                    inputDescripcion!.value =
+                        categoria.descripcion;
 
-    if (id) {
+                    formulario?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
 
-        await editarCategoria(categoria);
+                });
 
-    } else {
-
-        await agregarCategoria(categoria);
-
-    }
-
-    formulario.reset();
-
-    if (inputId) {
-
-        inputId.value = "";
+            });
 
     }
+
+    formulario?.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const categorias =
+            await obtenerCategoriasAdmin();
+
+        const id =
+            Number(inputId?.value);
+
+        const categoria = {
+
+            id:
+                id || (
+                    categorias.length === 0
+                        ? 1
+                        : Math.max(
+                            ...categorias.map(
+                                categoria => categoria.id
+                            )
+                        ) + 1
+                ),
+
+            nombre:
+                inputNombre!.value,
+
+            descripcion:
+                inputDescripcion!.value
+
+        };
+
+        if (id) {
+
+            await editarCategoria(categoria);
+
+        } else {
+
+            await agregarCategoria(categoria);
+
+        }
+
+        formulario.reset();
+
+        if (inputId) {
+
+            inputId.value = "";
+
+        }
+
+        actualizarVista();
+
+    });
+
 
     actualizarVista();
-
-});
-
-actualizarVista();
+}
+iniciarPagina();
